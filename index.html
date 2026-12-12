@@ -121,7 +121,7 @@ h3{font-size:19px;line-height:1.2;font-weight:600;margin:0}
 .card{display:block;text-decoration:none;background:var(--s1);border-radius:18px;padding:16px 18px;transition:background .2s}
 @media(hover:hover){.card:hover{background:var(--s2)}}
 .card b{display:block;font-weight:600}
-.card span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.card span{display:block;color:var(--mut);font-size:14px;margin-top:2px}.card span.br{display:inline;margin:0}
 .card em{display:block;font-style:normal;color:var(--ac);font-size:14px;margin-top:10px}
 .back{display:inline-block;color:var(--ac);text-decoration:none;font-size:16px;margin-bottom:18px}
 .pill{display:inline-block;font-size:14px;font-weight:600;color:#000;background:var(--ac);padding:3px 12px;border-radius:20px;vertical-align:middle}
@@ -176,6 +176,29 @@ footer p{max-width:70em;margin:0 0 10px}
 @media(max-width:600px){.cg thead{display:none}.cg tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:8px;padding:12px 8px;border-bottom:1px solid var(--line);border-radius:12px}.cg tbody tr:last-child{border-bottom:0}.cg td{border:0;padding:2px 0;text-align:left;font-size:15px;white-space:normal;overflow-wrap:anywhere}.cg td.full{grid-column:1/-1;margin-bottom:6px}.cg td:not(.full)::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px;line-height:1.4}.cg tbody tr.sel{background:var(--s2)}.cg tbody tr.sel td{background:none}.cg td small{font-size:12px}.lc{padding:14px}.panel{border-radius:18px}.hero{padding-top:28px}.crest{margin-bottom:16px}}
 @media(max-width:600px){.hx tbody tr{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.6fr) max-content}.hx .src{white-space:nowrap;font-size:13px}.c3 tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}.c3 tr.grp{border-top:1px solid rgba(255,255,255,.22)}.c3 tr.grp td{border-top:0}.c3 td.who{margin-bottom:2px}}
 @media(max-width:360px){.w{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.panel{padding:16px}.cg:not(.c3):not(.hx) tbody tr{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}.stats{gap:8px}.stat{padding:14px}}
+/* round 2: compact phone lists */
+.ph{display:none}
+@media(max-width:600px){
+ .c3 tbody tr{grid-template-columns:minmax(0,1fr) auto 62px;align-items:baseline;padding:7px 4px}
+ .c3 td.who{grid-column:1;margin:0}.c3 td.who b{margin-bottom:2px}.c3 td.who small{font-size:14px;color:var(--ink)}
+ .c3 td:nth-child(3){display:none}.c3 td:not(.full)::before{display:none}
+ .c3 td.n{text-align:right;font-size:16px}.c3 td.n small{display:inline;margin-left:6px}
+ .c3 tbody tr{border-bottom:0;border-radius:0}.c3 tr.grp{margin-top:8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
+ .card span.br{display:none}
+ .ph{display:inline;color:var(--mut)}
+ .cg .dt{display:none}
+ .cg:not(.c3):not(.hx) tbody tr{padding:10px 6px}
+ .crest{width:min(190px,48vw)}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:12px 14px;border-radius:14px}.card b{font-size:15px}.card span,.card em{font-size:13px}.card em{margin-top:6px}
+}
+.upd{color:var(--mut);font-size:14px;margin:14px 0 0}
+.ahead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.ahead .back{margin:0}
+.shr{border:1px solid var(--line);background:var(--s2);color:var(--ink);font-size:14px;font-weight:500;border-radius:18px;padding:6px 14px;cursor:pointer;min-height:34px}
+.shr:hover{background:var(--s3)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pn a{display:block;background:var(--s1);border-radius:18px;padding:14px 18px;text-decoration:none}.pn a:hover{background:var(--s2)}
+.pn small{display:block;color:var(--mut);font-size:13px}.pn b{font-weight:600}.pn .nx{text-align:right;grid-column:2}
+@media print{.nav,.skip,.tabs,.shr,.pn,.back,#inst,details,footer p:first-child{display:none!important}body,html{background:#fff;color:#000}.panel,.lc,.kv div,.stat,.card,.tile{background:#fff;border:1px solid #ccc}.lead,.sub,.meta,td small,.kv span,.stat span{color:#333}.hero.team,.tile::before{background:none}h1{color:#000!important}.up{color:#0a7d32}a{text-decoration:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -254,7 +277,7 @@ function home(){
   const tiles=TEAMS.map(t=>{const L=D.athletes.filter(a=>a.team===t.id),s=statOf(L);const meds=L.map(a=>a.med||0).sort((x,y)=>y-x);const mx=Math.max(...meds,1);
     return `<a class="tile" href="#t-${esc(t.id)}" style="--ac:${t.col}"><h3>${esc(t.name)}</h3><p>${L.length} sporcu · ${s.sw} yarış · ${s.pbn} yeni en iyi derece</p><div class="big"><b>%${s.pct}</b><span>birden fazla yüzülen<br>branşlarda gelişim</span></div><div class="mini" aria-hidden="true">${meds.map(m=>`<i style="height:${Math.max(4,m/mx*100)}%"></i>`).join('')}</div><span class="more">Takım sayfası ›</span></a>`}).join('');
   $('#main').innerHTML=`<section class="hero"><div class="w"><img class="crest" src="${LOGO}" alt="Yenimahalle Belediyesi Spor Kulübü logosu"><p class="eyebrow">Yenimahalle Belediyesi SK · Yüzme</p><h1>Sporcu gelişim takibi</h1><p class="lead">Dört takımda <b>${D.athletes.length} sporcu</b>. Eylül 2025’ten bugüne <b>${st.sw} yarış</b>, her biri branş branş izleniyor.</p>
-    <div class="stats"><div class="stat"><b>${D.athletes.length}</b><span>sporcu</span></div><div class="stat"><b>${st.sw}</b><span>bireysel yarış</span></div><div class="stat"><b>${st.meets}</b><span>yarışma</span></div><div class="stat"><b>${st.pbn}</b><span>kez kendi en iyi derecesini geçti</span></div></div></div></section>
+    <div class="stats"><div class="stat"><b>${D.athletes.length}</b><span>sporcu</span></div><div class="stat"><b>${st.sw}</b><span>bireysel yarış</span></div><div class="stat"><b>${st.meets}</b><span>yarışma</span></div><div class="stat"><b>${st.pbn}</b><span>kez kendi en iyi derecesini geçti</span></div></div>${D.updated?`<p class="upd">Son güncelleme ${esc(fmtD(D.updated))}</p>`:''}</div></section>
   <section class="w"><h2>Takımlar</h2><p class="sub">Her antrenörün kendi takımı. Çubuklar, takımdaki her sporcunun branşlarındaki ortalama gelişimini gösterir.</p><div class="tiles">${tiles}</div></section>
   <section class="w sec"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Bir branştaki ilk yarışından en iyi derecesine.</p>${improvers(D.athletes,8)}</div><div class="panel"><h2>Yakından izlenmeli</h2><p class="sub">En az 3 yarışı olan, son yarışı en iyisinden %2’den fazla yavaş.</p>${watchList(D.athletes,8)}</div></div></section>`;
 }
@@ -268,29 +291,32 @@ function teamPage(t){
   if(lm){const rows=[];[...lm[1].ath].forEach(a=>{const LM=a.ss.flatMap(s=>{const ws=s.sw.filter(w=>w.meet===lm[0]);if(!ws.length)return[];const b=ws.reduce((m,w)=>w.s<m.s?w:m,ws[0]);const p=prevOf(s,b);const prior=s.sw.filter(x=>x.meet!==b.meet&&x.d<=b.d);return[{a,s,w:b,p,pb:prior.length&&b.s<Math.min(...prior.map(x=>x.s))-0.001}]});rows.push(...LM)});
     rows.sort((x,y)=>x.a.name.localeCompare(y.a.name,'tr')||x.s.ord-y.s.ord);const npb=rows.filter(r=>r.pb).length;
     lastHtml=`<section class="w sec"><div class="panel"><h2>Son yarış</h2><p class="sub">${esc(lm[0])} · ${fmtD(lm[1].d)} · ${lm[1].ath.size} sporcu, ${rows.length} branş${npb?`, <span class="up">${npb} yeni en iyi derece</span>`:''}</p>
-    <div class="scroll"><table class="cg c3"><thead><tr><th>Sporcu ve branş</th><th class="n">Derece</th><th class="n">Önceki</th><th class="n">Fark</th></tr></thead><tbody>${rows.map((r,i)=>{const rep=i&&rows[i-1].a===r.a;return `<tr class="click${!rep&&i?' grp':''}" data-href="#s-${esc(r.a.id)}~${esc(r.s.k)}"><td class="who full">${rep?'':`<b>${esc(r.a.name)}</b>`}<small><a href="#s-${esc(r.a.id)}~${esc(r.s.k)}">${esc(evLong(r.s.ev))}${pool(r.s.c)}</a></small></td><td class="n"><b>${fmt(r.w.s)}</b>${r.pb?'<small class="up">en iyi</small>':''}</td><td class="n">${r.p?fmt(r.p.s):'<span class="mutd">ilk yarış</span>'}</td><td class="n ${r.p&&r.w.s<r.p.s?'up':'mutd'}">${r.p?diffTxt(r.w.s-r.p.s):''}</td></tr>`}).join('')}</tbody></table></div></div></section>`}
+    <div class="scroll"><table class="cg c3"><thead><tr><th>Sporcu ve branş</th><th class="n">Derece</th><th class="n">Önceki</th><th class="n">Fark</th></tr></thead><tbody>${rows.map((r,i)=>{const rep=i&&rows[i-1].a===r.a;return `<tr class="click${!rep&&i?' grp':''}" data-href="#s-${esc(r.a.id)}~${esc(r.s.k)}"><td class="who full">${rep?'':`<b>${esc(r.a.name)}</b>`}<small><a href="#s-${esc(r.a.id)}~${esc(r.s.k)}">${esc(evLong(r.s.ev))}${pool(r.s.c)}</a></small></td><td class="n"><b>${fmt(r.w.s)}</b>${r.pb?'<small class="up">en iyi</small>':''}</td><td class="n">${r.p?fmt(r.p.s):'<span class="mutd">ilk yarış</span>'}</td><td class="n ${r.p&&r.w.s<r.p.s?'up':'mutd'}">${r.p?diffTxt(r.w.s-r.p.s):'<span class="ph">ilk</span>'}</td></tr>`}).join('')}</tbody></table></div></div></section>`}
   const sorted=L.slice().sort((x,y)=>(y.med??-1)-(x.med??-1));const mx=Math.max(...L.map(a=>a.med||0),1);
   const board=`<ul class="board">${sorted.map(a=>`<li><a href="#s-${esc(a.id)}"><span class="nm">${esc(a.name)}<small>${a.by||''}</small></span><span class="track" aria-hidden="true"><i style="width:${a.med?Math.max(2,a.med/mx*100):0}%"></i></span><span class="v">${a.med!=null?'%'+a.med.toFixed(1):'<span class="mutd">—</span>'}</span></a></li>`).join('')}</ul>`;
   $('#main').innerHTML=`<div style="--ac:${t.col}"><section class="hero team"><div class="w"><p class="eyebrow">Antrenör takımı</p><h1 style="color:var(--ac)">${esc(t.name)}</h1><p class="lead"><b>${L.length} sporcu</b>, ${st.meets} yarışmada <b>${st.sw} yarış</b>. Birden fazla yüzülen ${st.multi} branşın ${st.up} tanesinde derece gelişti.</p>
     <div class="stats"><div class="stat"><b>%${st.pct}</b><span>branşlarda gelişim</span></div><div class="stat"><b>${st.pbn}</b><span>yeni en iyi derece</span></div><div class="stat"><b>${st.sw}</b><span>bireysel yarış</span></div><div class="stat"><b>${lastD?fmtD(lastD).replace(/ \d{4}$/,''):'—'}</b><span>son yarış ${lastD?lastD.slice(0,4):''}</span></div></div></div></section>
-  <section class="w"><div class="panel"><h2>Takım gelişim tablosu</h2><p class="sub">Her sporcunun birden fazla yüzdüğü branşlarda ilk yarışından en iyi derecesine ortalama gelişimi (ortanca). Bir sporcuya dokununca kendi sayfası açılır.</p>${board}</div></section>
+  <section class="w"><h2>Sporcular</h2><p class="sub">Doğum yılına göre. Sporcuya dokununca kendi sayfası açılır.</p><div class="cards">${L.slice().sort((x,y)=>(y.by||0)-(x.by||0)||x.name.localeCompare(y.name,'tr')).map(a=>`<a class="card" href="#s-${esc(a.id)}"><b>${esc(a.name)}</b><span>${a.by?a.by+' · ':''}${a.n} yarış<span class="br"> · ${a.ss.length} branş</span></span><em>${a.lastD?'Son yarış '+fmtD(a.lastD):'Yarış kaydı yok'}</em></a>`).join('')}</div></section>
+  <section class="w sec"><div class="panel"><h2>Takım gelişim tablosu</h2><p class="sub">Her sporcunun birden fazla yüzdüğü branşlarda ilk yarışından en iyi derecesine ortalama gelişimi (ortanca). Bir sporcuya dokununca kendi sayfası açılır.</p>${board}</div></section>
   ${lastHtml}
   <section class="w sec"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Takımda branş bazında en büyük gelişim.</p>${improvers(L,6)}</div><div class="panel"><h2>Yakından izlenmeli</h2><p class="sub">Son yarışı en iyisinden %2’den fazla yavaş.</p>${watchList(L,6)}</div></div></section>
-  <section class="w sec"><h2>Sporcular</h2><p class="sub">Doğum yılına göre.</p><div class="cards">${L.slice().sort((x,y)=>(y.by||0)-(x.by||0)||x.name.localeCompare(y.name,'tr')).map(a=>`<a class="card" href="#s-${esc(a.id)}"><b>${esc(a.name)}</b><span>${a.by?a.by+' · ':''}${a.n} yarış · ${a.ss.length} branş</span><em>${a.lastD?'Son yarış '+fmtD(a.lastD):'Yarış kaydı yok'}</em></a>`).join('')}</div></section></div>`;
+</div>`;
 }
 let cur=null,curEv=null;
 function athletePage(a,evk){
   const t=teamOf(a);links(t.id);cur=a;
+  const TL=D.athletes.filter(x=>x.team===a.team).sort((x,y)=>(y.by||0)-(x.by||0)||x.name.localeCompare(y.name,'tr')),ix=TL.indexOf(a),pv=TL[ix-1],nx=TL[ix+1];
   curEv=(evk&&a.ss.find(s=>s.k===evk))?evk:(a.ss.slice().sort((x,y)=>y.sw.length-x.sw.length||y.last.d.localeCompare(x.last.d))[0]||{}).k;
   const lm=lastMeet(a);const best=a.ss.filter(s=>s.sw.length>1&&s.gain>0.004).sort((x,y)=>y.gainPct-x.gainPct)[0];
   const meets=new Set(a.swims.map(w=>w.meet)).size;
   let sum=a.n?`Eylül 2025’ten bu yana ${meets} yarışmada ${a.n} kez yüzdü. ${a.multi?`Birden fazla yüzdüğü ${a.multi} branşın ${a.up} tanesinde derecesini geliştirdi.`:''} ${best?`En büyük gelişim ${evLong(best.ev)}: ${fmt(best.first.s)} → ${fmt(best.pb.s)}.`:''}`:'Eylül 2025’ten bu yana bulunabilen yarış kaydı yok.';
   const oth=[...new Set(a.swims.filter(w=>w.club).map(w=>w.club))];
   const lastHtml=lm?`<section class="w sec"><div class="panel"><h2>Son yarışı</h2><p class="sub">${esc(lm.meet)} · ${fmtD(lm.d)}</p><div class="last">${lm.items.map(({s,w,p,pb})=>`<div class="lc"><h3><span>${esc(evLong(s.ev))}${pool(s.c)}</span>${pb?'<span class="badge">En iyi</span>':''}</h3><div class="t">${fmt(w.s)}</div><p>${p?`Önceki <b>${fmt(p.s)}</b> · ${fmtD(p.d)}<br><span class="${w.s<p.s?'up':''}">${w.s<p.s-0.004?(p.s-w.s).toFixed(2)+' sn daha hızlı':w.s>p.s+0.004?(w.s-p.s).toFixed(2)+' sn daha yavaş':'Aynı derece'}</span>`:'Bu branştaki ilk yarışı'}</p></div>`).join('')}</div></div></section>`:'';
-  $('#main').innerHTML=`<div style="--ac:${t.col}"><section class="hero team"><div class="w"><a class="back" href="#t-${esc(t.id)}">‹ ${esc(t.name)}</a><h1>${esc(a.name)}</h1><p class="meta"><span class="pill">${esc(t.short)}</span>${a.by?`${a.by} doğumlu · ${thisYear-a.by} yaş`:''}${a.g==='F'?' · Kız':a.g==='M'?' · Erkek':''}</p><p class="lead">${esc(sum.replace(/\s+/g,' ').trim())}</p>${oth.length?`<p class="note">Başka kulüp ya da okul adına yüzdüğü yarışlar da dahil: ${esc(oth.join(', '))}.</p>`:''}</div></section>
+  $('#main').innerHTML=`<div style="--ac:${t.col}"><section class="hero team"><div class="w"><div class="ahead"><a class="back" href="#t-${esc(t.id)}">‹ ${esc(t.name)}</a><button class="shr" id="shr" type="button">Paylaş</button></div><h1>${esc(a.name)}</h1><p class="meta"><span class="pill">${esc(t.short)}</span>${a.by?`${a.by} doğumlu · ${thisYear-a.by} yaş`:''}${a.g==='F'?' · Kız':a.g==='M'?' · Erkek':''}</p><p class="lead">${esc(sum.replace(/\s+/g,' ').trim())}</p>${oth.length?`<p class="note">Başka kulüp ya da okul adına yüzdüğü yarışlar da dahil: ${esc(oth.join(', '))}.</p>`:''}</div></section>
   ${lastHtml}
   ${a.ss.length?`<section class="w sec"><div class="panel" id="curve"></div></section>
-  <section class="w sec"><div class="panel"><h2>Tüm branşlar</h2><p class="sub">Bir satıra dokununca grafik o branşa geçer.</p><div class="scroll"><table class="cg"><thead><tr><th>Branş</th><th class="n">Son</th><th class="n">Önceki</th><th class="n">Fark (sn)</th><th class="n">En iyi</th></tr></thead><tbody>${a.ss.map(s=>{const p=prevOf(s,s.last);return `<tr class="click" data-ev="${esc(s.k)}"><td class="full"><a class="rl" href="#s-${esc(a.id)}~${esc(s.k)}">${esc(evLong(s.ev))}${pool(s.c)}</a><small>${s.sw.length} yarış</small></td><td class="n"><b>${fmt(s.last.s)}</b><small>${fmtD(s.last.d)}</small></td><td class="n">${p?fmt(p.s):'—'}${p?`<small>${fmtD(p.d)}</small>`:''}</td><td class="n ${p&&s.last.s<p.s?'up':'mutd'}">${p?diffTxt(s.last.s-p.s):''}</td><td class="n"><b>${fmt(s.pb.s)}</b><small>${fmtD(s.pb.d)}</small></td></tr>`}).join('')}</tbody></table></div></div></section>`:''}</div>`;
+  <section class="w sec"><div class="panel"><h2>Tüm branşlar</h2><p class="sub">Bir satıra dokununca grafik o branşa geçer.</p><div class="scroll"><table class="cg"><thead><tr><th>Branş</th><th class="n">Son</th><th class="n">Önceki</th><th class="n">Fark (sn)</th><th class="n">En iyi</th></tr></thead><tbody>${a.ss.map(s=>{const p=prevOf(s,s.last);return `<tr class="click" data-ev="${esc(s.k)}"><td class="full"><a class="rl" href="#s-${esc(a.id)}~${esc(s.k)}">${esc(evLong(s.ev))}${pool(s.c)}</a><small>${s.sw.length} yarış</small></td><td class="n"><b>${fmt(s.last.s)}</b><small class="dt">${fmtD(s.last.d)}</small></td><td class="n">${p?fmt(p.s):'—'}${p?`<small class="dt">${fmtD(p.d)}</small>`:''}</td><td class="n ${p&&s.last.s<p.s?'up':'mutd'}">${p?diffTxt(s.last.s-p.s):''}</td><td class="n"><b>${fmt(s.pb.s)}</b><small class="dt">${fmtD(s.pb.d)}</small></td></tr>`}).join('')}</tbody></table></div></div></section>`:''}
+  ${pv||nx?`<nav class="w sec pn" aria-label="Takımdaki diğer sporcular">${pv?`<a href="#s-${esc(pv.id)}"><small>‹ Önceki sporcu</small><b>${esc(pv.name)}</b></a>`:''}${nx?`<a class="nx" href="#s-${esc(nx.id)}"><small>Sonraki sporcu ›</small><b>${esc(nx.name)}</b></a>`:''}</nav>`:''}</div>`;
   if(a.ss.length)curve();
 }
 function curve(){
@@ -347,6 +373,7 @@ function onHash(){const base=location.hash.split('~')[0];const same=lastHash===b
   route();scrollTo(0,0);const h1=document.querySelector('#main h1');if(h1){h1.tabIndex=-1;h1.focus({preventScroll:true})}}
 $('#main').addEventListener('click',e=>{
   const b=e.target.closest('[data-ev]');if(b&&cur){if(e.target.closest('a'))e.preventDefault();curEv=b.dataset.ev;history.replaceState(null,'',location.hash.split('~')[0]+'~'+encodeURIComponent(curEv));curve();if(b.tagName==='TR')$('#curve').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('#shr')){const u=location.href,ti=document.title;if(navigator.share){navigator.share({title:ti,url:u}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>{const b=$('#shr');if(b){b.textContent='Link kopyalandı';setTimeout(()=>{if(b.isConnected)b.textContent='Paylaş'},1800)}}).catch(()=>{})}return}
   const r=e.target.closest('tr[data-href]');if(r&&!e.target.closest('a')){location.hash=r.dataset.href}
 });
 addEventListener('hashchange',onHash);
