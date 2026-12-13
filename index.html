@@ -15,7 +15,7 @@
 <title>Yenimahalle Gelişim Takibi</title>
 <meta name="description" content="Yenimahalle Belediyesi SK yüzme takımlarının sporcu gelişim takibi: yarış dereceleri, en iyi dereceler ve gelişim grafikleri.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="build" content="20261213211735">
+<meta name="build" content="20261213215315">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://tnr-dotcom.github.io/Yenimahalle-Belediyesi-S.K./">
 <meta property="og:type" content="website">
@@ -191,7 +191,7 @@ tr.grp td{border-top:1px solid rgba(255,255,255,.22)}
  .crest{width:min(190px,48vw)}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:12px 14px;border-radius:14px}.card b{font-size:15px}.card span,.card em{font-size:13px}.card em{margin-top:6px}
 }
-.upd{color:var(--mut);font-size:14px;margin:14px 0 0}
+.stamp{color:var(--mut);opacity:.6;font-size:12px;text-align:center;margin:8px 0 28px}
 .ahead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.ahead .back{margin:0}
 .shr{border:1px solid var(--line);background:var(--s2);color:var(--ink);font-size:14px;font-weight:500;border-radius:18px;padding:6px 14px;cursor:pointer;min-height:34px}
 .shr:hover{background:var(--s3)}
@@ -277,9 +277,9 @@ function home(){
   const tiles=TEAMS.map(t=>{const L=D.athletes.filter(a=>a.team===t.id),s=statOf(L);const meds=L.map(a=>a.med||0).sort((x,y)=>y-x);const mx=Math.max(...meds,1);
     return `<a class="tile" href="#t-${esc(t.id)}" style="--ac:${t.col}"><h3>${esc(t.name)}</h3><p>${L.length} sporcu · ${s.sw} yarış · ${s.pbn} yeni en iyi derece</p><div class="big"><b>%${s.pct}</b><span>birden fazla yüzülen<br>branşlarda gelişim</span></div><div class="mini" aria-hidden="true">${meds.map(m=>`<i style="height:${Math.max(4,m/mx*100)}%"></i>`).join('')}</div><span class="more">Takım sayfası ›</span></a>`}).join('');
   $('#main').innerHTML=`<section class="hero"><div class="w"><img class="crest" src="${LOGO}" alt="Yenimahalle Belediyesi Spor Kulübü logosu"><p class="eyebrow">Yenimahalle Belediyesi SK · Yüzme</p><h1>Sporcu gelişim takibi</h1><p class="lead">Dört takımda <b>${D.athletes.length} sporcu</b>. Eylül 2025’ten bugüne <b>${st.sw} yarış</b>, her biri branş branş izleniyor.</p>
-    <div class="stats"><div class="stat"><b>${D.athletes.length}</b><span>sporcu</span></div><div class="stat"><b>${st.sw}</b><span>bireysel yarış</span></div><div class="stat"><b>${st.meets}</b><span>yarışma</span></div><div class="stat"><b>${st.pbn}</b><span>kez kendi en iyi derecesini geçti</span></div></div>${D.updated?`<p class="upd">Son güncelleme ${esc(fmtD(D.updated))}</p>`:''}</div></section>
+    <div class="stats"><div class="stat"><b>${D.athletes.length}</b><span>sporcu</span></div><div class="stat"><b>${st.sw}</b><span>bireysel yarış</span></div><div class="stat"><b>${st.meets}</b><span>yarışma</span></div><div class="stat"><b>${st.pbn}</b><span>kez kendi en iyi derecesini geçti</span></div></div></div></section>
   <section class="w"><h2>Takımlar</h2><p class="sub">Her antrenörün kendi takımı. Çubuklar, takımdaki her sporcunun branşlarındaki ortalama gelişimini gösterir.</p><div class="tiles">${tiles}</div></section>
-  <section class="w sec"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Bir branştaki ilk yarışından en iyi derecesine.</p>${improvers(D.athletes,8)}</div><div class="panel"><h2>Yakından izlenmeli</h2><p class="sub">En az 3 yarışı olan, son yarışı en iyisinden %2’den fazla yavaş.</p>${watchList(D.athletes,8)}</div></div></section>`;
+  <section class="w sec"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Bir branştaki ilk yarışından en iyi derecesine.</p>${improvers(D.athletes,8)}</div><div class="panel"><h2>Yakından izlenmeli</h2><p class="sub">En az 3 yarışı olan, son yarışı en iyisinden %2’den fazla yavaş.</p>${watchList(D.athletes,8)}</div></div></section>${D.updated?`<p class="w stamp">Güncellendi ${esc(fmtD(D.updated))}</p>`:''}`;
 }
 function teamPage(t){
   links(t.id);const L=D.athletes.filter(a=>a.team===t.id),st=statOf(L);
