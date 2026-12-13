@@ -15,6 +15,7 @@
 <title>Yenimahalle Gelişim Takibi</title>
 <meta name="description" content="Yenimahalle Belediyesi SK yüzme takımlarının sporcu gelişim takibi: yarış dereceleri, en iyi dereceler ve gelişim grafikleri.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="build" content="20261213211735">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://tnr-dotcom.github.io/Yenimahalle-Belediyesi-S.K./">
 <meta property="og:type" content="website">
@@ -393,6 +394,42 @@ $('#skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus()});
 lastHash=location.hash.split('~')[0];route();
 function drawIcon(){return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#000';x.beginPath();x.roundRect(16,16,480,480,110);x.fill();const w=440,h=img.height*w/img.width;x.drawImage(img,36,(512-h)/2,w,h);res(c.toDataURL('image/png'))};img.onerror=()=>res(null);img.src=LOGO})}
 (async()=>{try{const dk=await window.claude?.use?.('desktop');if(dk?.app?.dock){const ic=await drawIcon();if(ic)dk.app.dock.setIcon(ic).catch(()=>{});return}const st=await dk?.install?.state();if(st==='available'){$('#inst').innerHTML='<button class="inst" id="ib">Mac’e yükle</button>';$('#ib').onclick=()=>dk.install.request().catch(()=>{})}}catch(e){}})();
+}
+</script>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><div class="sh-in"><b id="shT">Ana ekrana ekle</b><ol><li>Alttaki <span class="sh-ic" aria-label="Paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg></span> <b>Paylaş</b> düğmesine dokunun.</li><li><b>Ana Ekrana Ekle</b>’yi seçin, sonra <b>Ekle</b>’ye dokunun.</li></ol><button class="inst" id="shX">Tamam</button></div></div>
+<button id="upd" class="upd" hidden>Yeni sonuçlar var · Yenile</button>
+<style>
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}.sheet[hidden]{display:none}
+.sh-in{background:var(--s2);border-radius:22px;padding:20px 22px;max-width:420px;width:100%;font-size:15px}.sh-in ol{padding-left:20px;margin:12px 0 16px;color:var(--mut)}.sh-in li{margin:6px 0}.sh-in li b{color:var(--ink);font-weight:600}.sh-in .inst{width:100%;padding:10px;font-size:15px}
+.sh-ic svg{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;border:0;background:var(--gold);color:#000;font-weight:600;font-size:14px;border-radius:20px;padding:10px 18px;box-shadow:0 6px 24px rgba(0,0,0,.5);cursor:pointer}.upd[hidden]{display:none}
+#inst{flex:none}.ib-s{display:none}@media(max-width:760px){.ib-l{display:none}.ib-s{display:inline}.nav .w{column-gap:12px}}
+@media print{.sheet,.upd{display:none!important}}
+</style>
+<script>
+{
+  // Installed app = home-screen PWA or the store app (its web view adds "YenimahalleApp" to the user agent).
+  const app=/YenimahalleApp/.test(navigator.userAgent)||!!window.Capacitor;
+  const standalone=app||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const inst=document.getElementById('inst'),sheet=document.getElementById('sheet');
+  const btn=f=>{inst.innerHTML='<button class="inst" id="ib" aria-label="Uygulamayı yükle"><span class="ib-l">Uygulamayı yükle</span><span class="ib-s">Yükle</span></button>';document.getElementById('ib').onclick=f};
+  let dp=null;
+  if(!standalone){
+    addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;btn(()=>{dp.prompt();dp.userChoice.finally(()=>{dp=null;inst.innerHTML=''})})});
+    if(ios&&/Safari/.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent))btn(()=>{sheet.hidden=false;document.getElementById('shX').focus()});
+    addEventListener('appinstalled',()=>{inst.innerHTML=''});
+  }
+  const close=()=>{sheet.hidden=true};
+  document.getElementById('shX').onclick=close;sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)close()});
+  // New results: when the app comes back to the screen, look for a newer build and offer a one-tap refresh.
+  const me=document.querySelector('meta[name="build"]')?.content,upd=document.getElementById('upd');let last=Date.now();
+  upd.onclick=()=>location.reload();
+  const check=()=>{if(!me||!navigator.onLine)return;last=Date.now();
+    fetch('./',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==me)upd.hidden=false}).catch(()=>{})};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-last>5*60e3)check()});
+  if(standalone)setInterval(()=>{if(document.visibilityState==='visible')check()},30*60e3);
 }
 </script>
 </body>

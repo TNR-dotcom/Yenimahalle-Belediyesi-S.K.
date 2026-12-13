@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Yenimahalle Gelişim</string>
+    <string name="title_activity_main">Yenimahalle Gelişim</string>
+    <string name="package_name">io.github.tnrdotcom.yenimahalle</string>
+    <string name="custom_url_scheme">io.github.tnrdotcom.yenimahalle</string>
+</resources>
