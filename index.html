@@ -15,7 +15,7 @@
 <title>Yenimahalle Gelişim Takibi</title>
 <meta name="description" content="Yenimahalle Belediyesi SK yüzme takımlarının sporcu gelişim takibi: yarış dereceleri, en iyi dereceler ve gelişim grafikleri.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="build" content="20261213232126">
+<meta name="build" content="20261213233054">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://tnr-dotcom.github.io/Yenimahalle-Belediyesi-S.K./">
 <meta property="og:type" content="website">
@@ -297,6 +297,30 @@ body.anim .rv.in{opacity:1;transform:none}
 }
 @media(max-width:420px){.hx-tiles{grid-template-columns:minmax(0,1fr)}.hx-faces .hx-av{width:30px;height:30px}}
 @media print{.hx-cta,.hx-water,.hx-halo{display:none}.hx-spot,.hx-tile{background:#fff;border:1px solid #ccc}body.anim .rv{opacity:1;transform:none}}
+/* HERO v3: top-down pool in perspective behind a centred crest */
+.hv{position:relative;overflow:hidden;isolation:isolate;padding:clamp(48px,8vw,112px) 0 clamp(28px,4vw,44px);text-align:center;background:#000}
+.hv-pool{position:absolute;left:-40%;right:-40%;top:22%;bottom:-6%;z-index:-2;perspective:520px;perspective-origin:50% 0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 18%,#000 55%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 18%,#000 55%)}
+.hv-floor{position:absolute;inset:0;transform:rotateX(58deg);transform-origin:50% 100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c' x='0' y='0'%3E%3CfeTurbulence type='turbulence' baseFrequency='.018 .026' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .6  0 0 0 0 .92  0 0 0 0 1  1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 .42 .1 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23c)'/%3E%3C/svg%3E") 0 0/420px 420px,linear-gradient(180deg,#020c11 0%,#06222d 50%,#0a3442 100%);display:grid;grid-template-columns:repeat(8,1fr)}
+.hv-floor::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c' x='0' y='0'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012 .02' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .6  0 0 0 0 .92  0 0 0 0 1  1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 .42 .1 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23c)'/%3E%3C/svg%3E") 120px 80px/520px 520px;opacity:.4;animation:hvc 18s ease-in-out infinite alternate}
+.hv-floor::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.05) 42%,transparent 48%),linear-gradient(80deg,transparent 52%,rgba(255,255,255,.04) 58%,transparent 64%)}
+.hv-floor i{position:relative}
+.hv-floor i::before{content:"";position:absolute;right:-5px;top:0;bottom:0;width:10px;z-index:1;border-radius:5px;background:repeating-linear-gradient(180deg,#e3b341 0 16px,#1a1a1a 16px 18px,#f4f1ea 18px 34px,#1a1a1a 34px 36px);box-shadow:0 0 10px rgba(227,179,65,.35)}
+.hv-floor i:first-child{box-shadow:inset 10px 0 0 -0px transparent}
+.hv-floor i::after{content:"";position:absolute;left:50%;top:5%;bottom:3%;width:8px;margin-left:-4px;background:rgba(0,12,18,.6);border-radius:4px}
+@keyframes hvc{to{background-position:200px 160px}}
+.hv-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 34% at 50% 26%,rgba(212,169,60,.18),transparent 70%),radial-gradient(46% 38% at 50% 44%,rgba(0,0,0,.72),transparent 80%),radial-gradient(70% 60% at 50% 40%,rgba(0,0,0,.45),transparent 75%),linear-gradient(180deg,#000 22%,rgba(0,0,0,.2) 46%,rgba(0,0,0,.15) 80%,#000 100%)}
+.hv-in{display:flex;flex-direction:column;align-items:center}
+.hv-crest{width:clamp(120px,15vw,176px);margin:0 0 22px;filter:drop-shadow(0 14px 36px rgba(212,169,60,.35))}
+.hv-club{margin:0 0 14px;font-size:15px;font-weight:500;color:#e7c873;display:flex;align-items:center;gap:10px}
+.hv-club span{color:var(--mut);padding-left:10px;border-left:1px solid rgba(255,255,255,.25)}
+.hv h1{font-size:clamp(42px,7vw,84px);font-weight:700;letter-spacing:-.04em;line-height:1;max-width:12em}
+.hv-lead{margin:18px auto 0;max-width:30em;color:var(--mut);font-size:clamp(17px,1.9vw,21px);line-height:1.45}
+.hv-cta{justify-content:center;margin-top:28px}
+.hv-band{margin-top:clamp(40px,6vw,76px);text-align:left;background:rgba(18,18,20,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:22px;overflow:hidden}
+.hv-band div:first-child{padding-left:22px}
+@media(max-width:760px){.hv{padding-top:30px}.hv-pool{top:30%}.hv-club{font-size:13px;flex-wrap:wrap;justify-content:center;gap:6px 10px}.hv-cta{width:100%}.hv-band div{padding:16px 0 14px 16px}.hv-band div:nth-child(3){padding-left:16px}.hv-band div:first-child{padding-left:16px}}
+@media(prefers-reduced-motion:reduce){.hv-floor::before{animation:none}}
+@media print{.hv-pool,.hv-glow{display:none}}
 /* EXTRA PAGES */
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .hero.pg{padding-bottom:clamp(18px,3vw,30px)}.hero.pg h1{font-size:clamp(38px,5.6vw,60px)}
@@ -476,12 +500,11 @@ function home(){
         return `<a class="hx-tile" href="#t-${esc(t.id)}" style="--ac:${t.col}"><div class="hx-tile-top"><h3>${esc(t.short)}</h3><span class="hx-go" aria-hidden="true">›</span></div><p class="hx-tile-s">${L.length} sporcu</p>
       <div class="hx-tm"><div><b>${s.pct}<small>%</small></b><span>branşta gelişim</span></div><div><b>${s.pbn}</b><span>yeni en iyi</span></div><div><b>${s.sw}</b><span>yarış</span></div></div>
       <div class="mini" aria-hidden="true">${meds.map(m=>`<i style="height:${Math.max(4,m/mx*100)}%"></i>`).join('')}</div></a>`}).join('');
-  $('#main').innerHTML=`<section class="hx-hero"><div class="hx-water" aria-hidden="true"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 120 C150 90 300 150 450 120 S750 90 900 120 1200 140 1200 140 V200 H0Z"/><path d="M0 150 C200 125 350 175 600 150 S950 125 1200 160 V200 H0Z"/></svg></div>
-    <div class="w hx-grid"><div class="hx-copy"><p class="hx-kick">Yenimahalle Belediyesi SK · Yüzme</p><h1>Sporcu gelişim <span class="hx-g">takibi</span></h1>
-    <p class="lead">Dört antrenör takımında <b>${D.athletes.length} sporcu</b>. Eylül 2025’ten bugüne her yarış, her branş, her saniye.</p>
-    <div class="hx-cta"><button class="hx-btn pri" type="button" id="hxt">Takımları keşfet</button><button class="hx-btn sec" type="button" id="hxq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Sporcu ara</button></div></div>
-    <div class="hx-art"><span class="hx-halo" aria-hidden="true"></span><img class="crest" src="${LOGO}" alt="Yenimahalle Belediyesi Spor Kulübü logosu"></div></div>
-    <div class="w"><div class="hx-band"><div><b data-n="${D.athletes.length}">${D.athletes.length}</b><span>sporcu</span></div><div><b data-n="${st.sw}">${st.sw}</b><span>bireysel yarış</span></div><div><b data-n="${st.meets}">${st.meets}</b><span>yarışma</span></div><div><b data-n="${st.pbn}">${st.pbn}</b><span>yeni en iyi derece</span></div></div></div></section>
+  $('#main').innerHTML=`<section class="hv"><div class="hv-pool" aria-hidden="true"><div class="hv-floor">${'<i></i>'.repeat(8)}</div></div><div class="hv-glow" aria-hidden="true"></div>
+    <div class="w hv-in"><img class="crest hv-crest" src="${LOGO}" alt="Yenimahalle Belediyesi Spor Kulübü logosu"><p class="hv-club">Yenimahalle Belediyesi Spor Kulübü <span>Yüzme</span></p><h1>Sporcu Gelişim Takibi</h1>
+    <p class="hv-lead">Her kulaç ölçülür, her saniye kazanılır. Dört takım, ${D.athletes.length} sporcu ve sezon boyunca yüzülen her yarış tek ekranda.</p>
+    <div class="hx-cta hv-cta"><button class="hx-btn pri" type="button" id="hxt">Takımları keşfet</button><button class="hx-btn sec" type="button" id="hxq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Sporcu ara</button></div></div>
+    <div class="w"><div class="hx-band hv-band"><div><b data-n="${D.athletes.length}">${D.athletes.length}</b><span>sporcu</span></div><div><b data-n="${st.sw}">${st.sw}</b><span>bireysel yarış</span></div><div><b data-n="${st.meets}">${st.meets}</b><span>yarışma</span></div><div><b data-n="${st.pbn}">${st.pbn}</b><span>yeni en iyi derece</span></div></div></div></section>
   ${spotlight()}
   <section class="w sec rv" id="takimlar" aria-labelledby="hxt2"><div class="hx-head"><h2 id="hxt2">Takımlar</h2><p class="sub">Her antrenörün kendi takımı. Çubuklar, her sporcunun branşlarındaki ortalama gelişimini gösterir.</p></div><div class="hx-tiles">${tiles}</div></section>
   <section class="w sec rv"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Bir branştaki ilk yarışından en iyi derecesine.</p>${hxImprovers(6)}</div><div class="panel"><h2>En son yüzenler</h2><p class="sub">Son yarışlar ve aynı branştaki önceki dereceye göre değişim.</p>${hxRecent(6)}</div></div></section>${D.updated?`<p class="w stamp">Güncellendi ${esc(fmtD(D.updated))}</p>`:''}`;
