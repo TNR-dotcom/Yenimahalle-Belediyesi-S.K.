@@ -15,7 +15,7 @@
 <title>Yenimahalle Gelişim Takibi</title>
 <meta name="description" content="Yenimahalle Belediyesi SK yüzme takımlarının sporcu gelişim takibi: yarış dereceleri, en iyi dereceler ve gelişim grafikleri.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="build" content="20261213215315">
+<meta name="build" content="20261213223518">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://tnr-dotcom.github.io/Yenimahalle-Belediyesi-S.K./">
 <meta property="og:type" content="website">
@@ -268,8 +268,9 @@ function links(cur){setTimeout(centerLink,0);$('#links').innerHTML=`<a href="#" 
 
 function improvers(list,n){const imp=[];list.forEach(a=>a.ss.forEach(s=>{if(s.sw.length>1&&s.gain>0.004)imp.push({a,s})}));imp.sort((p,q)=>q.s.gainPct-p.s.gainPct);
   return imp.length?`<ul class="rows">${imp.slice(0,n).map(({a,s})=>`<li ${acc(a)}><a href="#s-${esc(a.id)}~${esc(s.k)}"><span><span class="nm"><i class="dot"></i>${esc(a.name)}</span><span class="ds">${esc(evLong(s.ev))}${pool(s.c)} · ${fmt(s.first.s)} → ${fmt(s.pb.s)}</span></span><span class="v up">−${s.gain.toFixed(2)} sn<small>%${s.gainPct.toFixed(1)} daha hızlı</small></span></a></li>`).join('')}</ul>`:'<p class="empty">Karşılaştırılacak ikinci yarış yok.</p>'}
-function watchList(list,n){const w=[];list.forEach(a=>a.ss.forEach(s=>{if(s.sw.length>=3&&s.behind>2)w.push({a,s})}));w.sort((p,q)=>q.s.behind-p.s.behind);
-  return w.length?`<ul class="rows">${w.slice(0,n).map(({a,s})=>`<li ${acc(a)}><a href="#s-${esc(a.id)}~${esc(s.k)}"><span><span class="nm"><i class="dot"></i>${esc(a.name)}</span><span class="ds">${esc(evLong(s.ev))}${pool(s.c)} · son ${fmt(s.last.s)}, en iyi ${fmt(s.pb.s)}</span></span><span class="v mutd">+${(s.last.s-s.pb.s).toFixed(2)} sn<small>%${s.behind.toFixed(1)} geride</small></span></a></li>`).join('')}</ul>`:'<p class="empty">Şu an bu durumda sporcu yok.</p>'}
+function recent(list,n){const r=[];list.forEach(a=>a.ss.forEach(s=>s.sw.forEach(w=>{const p=prevOf(s,w);r.push({a,s,w,p,pct:p?(p.s-w.s)/p.s*100:null})})));
+  r.sort((x,y)=>y.w.d.localeCompare(x.w.d)||(y.pct??-1e9)-(x.pct??-1e9));
+  return r.length?`<ul class="rows">${r.slice(0,n).map(({a,s,w,p,pct})=>`<li ${acc(a)}><a href="#s-${esc(a.id)}~${esc(s.k)}"><span><span class="nm"><i class="dot"></i>${esc(a.name)}</span><span class="ds">${esc(evLong(s.ev))}${pool(s.c)} · ${fmtD(w.d)} · ${fmt(w.s)}${p?`, önceki ${fmt(p.s)}`:''}</span></span>${p?`<span class="v ${pct>0.004?'up':'mutd'}">${pct>0.004?'−':pct<-0.004?'+':''}%${Math.abs(pct).toFixed(1)}<small>${pct>0.004?'daha hızlı':pct<-0.004?'daha yavaş':'aynı'}</small></span>`:'<span class="v mutd">ilk<small>yarış</small></span>'}</a></li>`).join('')}</ul>`:'<p class="empty">Henüz yarış yok.</p>'}
 const statOf=list=>{const sw=list.reduce((m,a)=>m+a.n,0),multi=list.reduce((m,a)=>m+a.multi,0),up=list.reduce((m,a)=>m+a.up,0),pbn=list.reduce((m,a)=>m+a.pbn,0);const meets=new Set(list.flatMap(a=>a.swims.map(w=>w.meet)));return {sw,multi,up,pbn,meets:meets.size,pct:multi?Math.round(up/multi*100):0}};
 
 function home(){
@@ -279,7 +280,7 @@ function home(){
   $('#main').innerHTML=`<section class="hero"><div class="w"><img class="crest" src="${LOGO}" alt="Yenimahalle Belediyesi Spor Kulübü logosu"><p class="eyebrow">Yenimahalle Belediyesi SK · Yüzme</p><h1>Sporcu gelişim takibi</h1><p class="lead">Dört takımda <b>${D.athletes.length} sporcu</b>. Eylül 2025’ten bugüne <b>${st.sw} yarış</b>, her biri branş branş izleniyor.</p>
     <div class="stats"><div class="stat"><b>${D.athletes.length}</b><span>sporcu</span></div><div class="stat"><b>${st.sw}</b><span>bireysel yarış</span></div><div class="stat"><b>${st.meets}</b><span>yarışma</span></div><div class="stat"><b>${st.pbn}</b><span>kez kendi en iyi derecesini geçti</span></div></div></div></section>
   <section class="w"><h2>Takımlar</h2><p class="sub">Her antrenörün kendi takımı. Çubuklar, takımdaki her sporcunun branşlarındaki ortalama gelişimini gösterir.</p><div class="tiles">${tiles}</div></section>
-  <section class="w sec"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Bir branştaki ilk yarışından en iyi derecesine.</p>${improvers(D.athletes,8)}</div><div class="panel"><h2>Yakından izlenmeli</h2><p class="sub">En az 3 yarışı olan, son yarışı en iyisinden %2’den fazla yavaş.</p>${watchList(D.athletes,8)}</div></div></section>${D.updated?`<p class="w stamp">Güncellendi ${esc(fmtD(D.updated))}</p>`:''}`;
+  <section class="w sec"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Bir branştaki ilk yarışından en iyi derecesine.</p>${improvers(D.athletes,8)}</div><div class="panel"><h2>En son yüzenler</h2><p class="sub">Eklenme tarihine göre son yarışlar ve aynı branştaki önceki derecesine göre değişim.</p>${recent(D.athletes,8)}</div></div></section>${D.updated?`<p class="w stamp">Güncellendi ${esc(fmtD(D.updated))}</p>`:''}`;
 }
 function teamPage(t){
   links(t.id);const L=D.athletes.filter(a=>a.team===t.id),st=statOf(L);
@@ -299,7 +300,7 @@ function teamPage(t){
   <section class="w"><h2>Sporcular</h2><p class="sub">Doğum yılına göre. Sporcuya dokununca kendi sayfası açılır.</p><div class="cards">${L.slice().sort((x,y)=>(y.by||0)-(x.by||0)||x.name.localeCompare(y.name,'tr')).map(a=>`<a class="card" href="#s-${esc(a.id)}"><b>${esc(a.name)}</b><span>${a.by?a.by+' · ':''}${a.n} yarış<span class="br"> · ${a.ss.length} branş</span></span><em>${a.lastD?'Son yarış '+fmtD(a.lastD):'Yarış kaydı yok'}</em></a>`).join('')}</div></section>
   <section class="w sec"><div class="panel"><h2>Takım gelişim tablosu</h2><p class="sub">Her sporcunun birden fazla yüzdüğü branşlarda ilk yarışından en iyi derecesine ortalama gelişimi (ortanca). Bir sporcuya dokununca kendi sayfası açılır.</p>${board}</div></section>
   ${lastHtml}
-  <section class="w sec"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Takımda branş bazında en büyük gelişim.</p>${improvers(L,6)}</div><div class="panel"><h2>Yakından izlenmeli</h2><p class="sub">Son yarışı en iyisinden %2’den fazla yavaş.</p>${watchList(L,6)}</div></div></section>
+  <section class="w sec"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Takımda branş bazında en büyük gelişim.</p>${improvers(L,6)}</div><div class="panel"><h2>En son yüzenler</h2><p class="sub">Eklenme tarihine göre son yarışlar ve aynı branştaki önceki derecesine göre değişim.</p>${recent(L,6)}</div></div></section>
 </div>`;
 }
 let cur=null,curEv=null;
