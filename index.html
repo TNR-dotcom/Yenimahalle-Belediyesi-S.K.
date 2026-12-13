@@ -15,7 +15,7 @@
 <title>Yenimahalle Gelişim Takibi</title>
 <meta name="description" content="Yenimahalle Belediyesi SK yüzme takımlarının sporcu gelişim takibi: yarış dereceleri, en iyi dereceler ve gelişim grafikleri.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="build" content="20261213223518">
+<meta name="build" content="20261213225738">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://tnr-dotcom.github.io/Yenimahalle-Belediyesi-S.K./">
 <meta property="og:type" content="website">
@@ -198,7 +198,20 @@ tr.grp td{border-top:1px solid rgba(255,255,255,.22)}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pn a{display:block;background:var(--s1);border-radius:18px;padding:14px 18px;text-decoration:none}.pn a:hover{background:var(--s2)}
 .pn small{display:block;color:var(--mut);font-size:13px}.pn b{font-weight:600}.pn .nx{text-align:right;grid-column:2}
-@media print{.nav,.skip,.tabs,.shr,.pn,.back,#inst,details{display:none!important}body,html{background:#fff;color:#000}.panel,.lc,.kv div,.stat,.card,.tile{background:#fff;border:1px solid #ccc}.lead,.sub,.meta,td small,.kv span,.stat span{color:#333}.hero.team,.tile::before{background:none}h1{color:#000!important}.up{color:#0a7d32}a{text-decoration:none}}
+.zb{display:inline-flex;align-items:center;gap:6px;margin-top:14px;border:1px solid var(--ac);background:transparent;color:var(--ac);font:inherit;font-size:15px;font-weight:600;border-radius:20px;padding:7px 16px;min-height:40px;cursor:pointer}
+.zb:hover{background:var(--s2)}.zb:focus-visible,.zx:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#zd{border:0;padding:0;background:var(--s1);color:var(--ink);border-radius:22px;width:min(560px,calc(100vw - 24px));max-height:min(86vh,900px);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#zd::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#zd .zh{position:sticky;top:0;background:var(--s1);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px 10px;border-bottom:1px solid var(--line);z-index:1}
+#zd h2{font-size:21px;margin:0}#zd .zc{padding:4px 18px 18px}
+.zx{border:0;background:var(--s3);color:var(--ink);width:36px;height:36px;border-radius:18px;font-size:20px;line-height:1;cursor:pointer;flex:none}
+.zs{margin:16px 0 2px;font-size:17px;font-weight:600}.zs small{color:var(--mut);font-weight:400;font-size:14px}
+.zq{color:var(--mut);font-size:13px;margin:2px 0 8px;line-height:1.4}
+.zt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.zt th,.zt td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.zt th{color:var(--dim);font-weight:500;font-size:13px}.zt td small{display:block;color:var(--dim);font-size:12px}.zt td:first-child{width:38%}
+.zt .z5 td{color:var(--mut)}.zl{margin:20px 0 0;padding-top:12px;border-top:2px solid var(--ac);font-size:15px;font-weight:600;color:var(--ac)}
+@media(max-width:400px){.zt td,.zt th{font-size:14px;padding:7px 2px}}
+@media print{.nav,.skip,.tabs,.shr,.zb,.pn,.back,#inst,details{display:none!important}body,html{background:#fff;color:#000}.panel,.lc,.kv div,.stat,.card,.tile{background:#fff;border:1px solid #ccc}.lead,.sub,.meta,td small,.kv span,.stat span{color:#333}.hero.team,.tile::before{background:none}h1{color:#000!important}.up{color:#0a7d32}a{text-decoration:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -304,6 +317,37 @@ function teamPage(t){
 </div>`;
 }
 let cur=null,curEv=null;
+/* Alan tempoları (Sweetenham Alan 1-5; Taner 13 Dec 2026). Base = athlete's BEST 200 of the stroke in the data,
+   so paces re-calculate automatically whenever a new best time is added. 100 -> 200 estimate when the best 100 is >60 days newer. */
+const ZR={FR:2.22,BK:2.22,FLY:2.22,BR:2.20},ZSC=0.972,ZDAY=864e5;
+const ZLOCK=[{n:'umut ata s',ev:'FR',l:121.71,s:118.20},{n:'umut ata s',ev:'FLY',l:130.94,s:127.40}];
+const ZONES=[['Alan 1 · END-1','Aerobik',15,20],['Alan 2 · END-2','Anaerobik eşik',7,10],['Alan 3 · END-3','KH / MVO2',4,7],['Alan 4','Yarış temposu (200 ort.)',0,0]];
+function zoneBase(a){
+  const lc=w=>w.c==='SCM'?w.s/ZSC:w.s,ok=w=>w&&w.s>0;
+  const bestOf=ev=>{const ws=a.swims.filter(w=>w.ev===ev&&ok(w)&&(w.c==='LCM'||w.c==='SCM'));return ws.length?ws.reduce((m,w)=>lc(w)<lc(m)?w:m):null};
+  const out=[];
+  for(const st of ['FR','FLY','BK','BR','IM']){
+    const b2=bestOf('200 '+st),b1=st==='IM'?null:bestOf('100 '+st);if(!b2&&!b1)continue;
+    let r;
+    const e1=b1?lc(b1)*ZR[st]:null;
+    if(b2&&!(b1&&Date.parse(b1.d)>Date.parse(b2.d)+60*ZDAY&&e1<lc(b2)))r={st,est:false,w:b2,L:lc(b2)};
+    else r={st,est:true,w:b1,L:e1,r:ZR[st],old:b2};
+    r.S=r.L*ZSC;const k=a.key;
+    const lk=ZLOCK.find(z=>k.startsWith(z.n)&&z.ev===st&&Math.abs(z.l-r.L)<0.005);if(lk){r.S=lk.s;r.lock=true}
+    out.push(r)}
+  return out}
+const zf=x=>fmt(Math.round(x));
+const zrng=(T,a,b,k)=>a===b?zf((T+a)/k):zf((T+a)/k)+'–'+zf((T+b)/k);
+function zTable(r,c){const B=c==='L'?r.L:r.S,T=B/2;
+  return `<table class="zt"><thead><tr><th>Alan</th><th>/100 m</th><th>/50 m</th></tr></thead><tbody>${ZONES.map(z=>`<tr><td>${z[0]}<small>${z[1]}</small></td><td>${zrng(T,z[2],z[3],1)}</td><td>${zrng(T,z[2],z[3],2)}</td></tr>`).join('')}<tr class="z5"><td>Alan 5<small>Sprint</small></td><td colspan="2">Maksimum</td></tr></tbody></table>`}
+function zBlock(r,c){const w=r.w,src=`${fmt(w.s)}${w.c==='SCM'?' (25 m)':''} · ${fmtD(w.d)}`;
+  return `<div class="zs">${EVTR[r.st]} <small>${r.st} · ${c==='L'?'50 m':'25 m'} havuz</small></div><p class="zq">${r.est?`Tahmini 200: ${fmt(r.L)} (en iyi 100 ${src} × ${String(r.r).replace('.',',')})${r.old?` · gerçek en iyi 200: ${fmt(r.old.s)}, ${fmtD(r.old.d)}`:''}`:`En iyi 200: ${src}`}${c==='S'?` · 25 m karşılığı ${fmt(r.S)}`:''}</p>${zTable(r,c)}`}
+function zoneOpen(a){const Z=zoneBase(a);if(!Z.length)return;let d=$('#zd');
+  if(!d){d=document.createElement('dialog');d.id='zd';d.setAttribute('aria-labelledby','zdh');document.body.appendChild(d);
+    d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.zx'))d.close()})}
+  const lc=ZLOCK.some(z=>a.key.startsWith(z.n));
+  d.innerHTML=`<div class="zh"><h2 id="zdh">Alan tempoları</h2><button class="zx" type="button" aria-label="Kapat">×</button></div><div class="zc"><p class="zq" style="margin-top:10px">${esc(a.name)} · en iyi derecelerden, tam saniyeye yuvarlanmış. Yeni en iyi derecede kendiliğinden güncellenir.</p>${Z.map(r=>zBlock(r,'S')).join('')}${lc?`<div class="zl">50 m havuz tempoları</div>${Z.map(r=>zBlock(r,'L')).join('')}`:''}</div>`;
+  if(d.showModal)d.showModal();else d.setAttribute('open','')}
 function athletePage(a,evk){
   const t=teamOf(a);links(t.id);cur=a;
   const TL=D.athletes.filter(x=>x.team===a.team).sort((x,y)=>(y.by||0)-(x.by||0)||x.name.localeCompare(y.name,'tr')),ix=TL.indexOf(a),pv=TL[ix-1],nx=TL[ix+1];
@@ -313,7 +357,7 @@ function athletePage(a,evk){
   let sum=a.n?`Eylül 2025’ten bu yana ${meets} yarışmada ${a.n} kez yüzdü. ${a.multi?`Birden fazla yüzdüğü ${a.multi} branşın ${a.up} tanesinde derecesini geliştirdi.`:''} ${best?`En büyük gelişim ${evLong(best.ev)}: ${fmt(best.first.s)} → ${fmt(best.pb.s)}.`:''}`:'Eylül 2025’ten bu yana bulunabilen yarış kaydı yok.';
   const oth=[...new Set(a.swims.filter(w=>w.club).map(w=>w.club))];
   const lastHtml=lm?`<section class="w sec"><div class="panel"><h2>Son yarışı</h2><p class="sub">${esc(lm.meet)} · ${fmtD(lm.d)}</p><div class="last">${lm.items.map(({s,w,p,pb})=>`<div class="lc"><h3><span>${esc(evLong(s.ev))}${pool(s.c)}</span>${pb?'<span class="badge">En iyi</span>':''}</h3><div class="t">${fmt(w.s)}</div><p>${p?`Önceki <b>${fmt(p.s)}</b> · ${fmtD(p.d)}<br><span class="${w.s<p.s?'up':''}">${w.s<p.s-0.004?(p.s-w.s).toFixed(2)+' sn daha hızlı':w.s>p.s+0.004?(w.s-p.s).toFixed(2)+' sn daha yavaş':'Aynı derece'}</span>`:'Bu branştaki ilk yarışı'}</p></div>`).join('')}</div></div></section>`:'';
-  $('#main').innerHTML=`<div style="--ac:${t.col}"><section class="hero team"><div class="w"><div class="ahead"><a class="back" href="#t-${esc(t.id)}">‹ ${esc(t.name)}</a><button class="shr" id="shr" type="button">Paylaş</button></div><h1>${esc(a.name)}</h1><p class="meta"><span class="pill">${esc(t.short)}</span>${a.by?`${a.by} doğumlu · ${thisYear-a.by} yaş`:''}${a.g==='F'?' · Kız':a.g==='M'?' · Erkek':''}</p><p class="lead">${esc(sum.replace(/\s+/g,' ').trim())}</p>${oth.length?`<p class="note">Başka kulüp ya da okul adına yüzdüğü yarışlar da dahil: ${esc(oth.join(', '))}.</p>`:''}</div></section>
+  $('#main').innerHTML=`<div style="--ac:${t.col}"><section class="hero team"><div class="w"><div class="ahead"><a class="back" href="#t-${esc(t.id)}">‹ ${esc(t.name)}</a><button class="shr" id="shr" type="button">Paylaş</button></div><h1>${esc(a.name)}</h1><p class="meta"><span class="pill">${esc(t.short)}</span>${a.by?`${a.by} doğumlu · ${thisYear-a.by} yaş`:''}${a.g==='F'?' · Kız':a.g==='M'?' · Erkek':''}</p>${zoneBase(a).length?'<button class="zb" id="zb" type="button" aria-haspopup="dialog">Alan tempoları</button>':''}<p class="lead">${esc(sum.replace(/\s+/g,' ').trim())}</p>${oth.length?`<p class="note">Başka kulüp ya da okul adına yüzdüğü yarışlar da dahil: ${esc(oth.join(', '))}.</p>`:''}</div></section>
   ${lastHtml}
   ${a.ss.length?`<section class="w sec"><div class="panel" id="curve"></div></section>
   <section class="w sec"><div class="panel"><h2>Tüm branşlar</h2><p class="sub">Bir satıra dokununca grafik o branşa geçer.</p><div class="scroll"><table class="cg"><thead><tr><th>Branş</th><th class="n">Son</th><th class="n">Önceki</th><th class="n">Fark (sn)</th><th class="n">En iyi</th></tr></thead><tbody>${a.ss.map(s=>{const p=prevOf(s,s.last);return `<tr class="click" data-ev="${esc(s.k)}"><td class="full"><a class="rl" href="#s-${esc(a.id)}~${esc(s.k)}">${esc(evLong(s.ev))}${pool(s.c)}</a><small>${s.sw.length} yarış</small></td><td class="n"><b>${fmt(s.last.s)}</b><small class="dt">${fmtD(s.last.d)}</small></td><td class="n">${p?fmt(p.s):'—'}${p?`<small class="dt">${fmtD(p.d)}</small>`:''}</td><td class="n ${p&&s.last.s<p.s?'up':'mutd'}">${p?diffTxt(s.last.s-p.s):''}</td><td class="n"><b>${fmt(s.pb.s)}</b><small class="dt">${fmtD(s.pb.d)}</small></td></tr>`}).join('')}</tbody></table></div></div></section>`:''}
@@ -369,11 +413,12 @@ function route(){
   const h1=document.querySelector('#main h1');document.title=(h1&&!document.querySelector('#main .crest')?h1.textContent.trim()+' · ':'')+'Yenimahalle Gelişim Takibi';
 }
 let lastHash=null;
-function onHash(){const base=location.hash.split('~')[0];const same=lastHash===base&&cur&&base.startsWith('#s-');lastHash=base;
+function onHash(){const zd=document.getElementById('zd');if(zd&&zd.open)zd.close();const base=location.hash.split('~')[0];const same=lastHash===base&&cur&&base.startsWith('#s-');lastHash=base;
   if(same){const ev=decodeURIComponent(location.hash.split('~')[1]||'');if(ev&&cur.ss.find(s=>s.k===ev)){curEv=ev;curve();return}}
   route();scrollTo(0,0);const h1=document.querySelector('#main h1');if(h1){h1.tabIndex=-1;h1.focus({preventScroll:true})}}
 $('#main').addEventListener('click',e=>{
   const b=e.target.closest('[data-ev]');if(b&&cur){if(e.target.closest('a'))e.preventDefault();curEv=b.dataset.ev;history.replaceState(null,'',location.hash.split('~')[0]+'~'+encodeURIComponent(curEv));curve();if(b.tagName==='TR')$('#curve').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('#zb')&&cur){zoneOpen(cur);return}
   if(e.target.closest('#shr')){const u=location.href,ti=document.title;if(navigator.share){navigator.share({title:ti,url:u}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>{const b=$('#shr');if(b){b.textContent='Link kopyalandı';setTimeout(()=>{if(b.isConnected)b.textContent='Paylaş'},1800)}}).catch(()=>{})}return}
   const r=e.target.closest('tr[data-href]');if(r&&!e.target.closest('a')){location.hash=r.dataset.href}
 });
