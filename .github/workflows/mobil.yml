@@ -11,7 +11,7 @@ on:
       - '.github/workflows/mobil.yml'
 
 permissions:
-  contents: read
+  contents: write  # to publish the APK as a GitHub Release
 
 jobs:
   android:
@@ -34,9 +34,13 @@ jobs:
           java-version: 21
       - run: npm ci
       - run: npx cap sync android
-      - name: Test APK (telefona doğrudan kurulabilir)
+      - name: APK (telefona doğrudan kurulabilir)
         working-directory: mobil/android
-        run: ./gradlew --no-daemon assembleDebug
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/Yenimahalle-Gelisim.apk"
       - name: Google Play paketi (imza anahtarı eklendiyse)
         if: ${{ env.KEYSTORE_B64 != '' }}
         working-directory: mobil/android
@@ -54,6 +58,16 @@ jobs:
         with:
           name: android-test-apk
           path: mobil/android/app/build/outputs/apk/debug/app-debug.apk
+      # Download page: https://github.com/<repo>/releases/latest/download/Yenimahalle-Gelisim.apk always points at the newest build.
+      - name: İndirme sayfasına yayınla
+        if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/claude/') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "android-${{ github.run_number }}" "$RUNNER_TEMP/Yenimahalle-Gelisim.apk" \
+            --repo "${{ github.repository }}" --target "${{ github.sha }}" --latest \
+            --title "Yenimahalle Gelişim · Android 1.0.${{ github.run_number }}" \
+            --notes "Android telefona kurulum: Yenimahalle-Gelisim.apk dosyasına dokunun, indirin, açın ve Yükle deyin. İlk seferde telefon 'bilinmeyen kaynaklar' izni isteyebilir. Uygulama canlı siteyi gösterir; yeni yarış sonuçları için yeniden kurmanız gerekmez."
       - uses: actions/upload-artifact@v4
         if: ${{ hashFiles('mobil/android/app/build/outputs/bundle/release/*.aab') != '' }}
         with:
