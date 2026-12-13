@@ -15,7 +15,7 @@
 <title>Yenimahalle Gelişim Takibi</title>
 <meta name="description" content="Yenimahalle Belediyesi SK yüzme takımlarının sporcu gelişim takibi: yarış dereceleri, en iyi dereceler ve gelişim grafikleri.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="build" content="20261213225738">
+<meta name="build" content="20261213232126">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://tnr-dotcom.github.io/Yenimahalle-Belediyesi-S.K./">
 <meta property="og:type" content="website">
@@ -211,6 +211,165 @@ tr.grp td{border-top:1px solid rgba(255,255,255,.22)}
 .zt th{color:var(--dim);font-weight:500;font-size:13px}.zt td small{display:block;color:var(--dim);font-size:12px}.zt td:first-child{width:38%}
 .zt .z5 td{color:var(--mut)}.zl{margin:20px 0 0;padding-top:12px;border-top:2px solid var(--ac);font-size:15px;font-weight:600;color:var(--ac)}
 @media(max-width:400px){.zt td,.zt th{font-size:14px;padding:7px 2px}}
+/* HOME v2 */
+.hx-hero{position:relative;overflow:hidden;padding:clamp(36px,7vw,96px) 0 clamp(28px,4vw,48px);background:radial-gradient(60% 70% at 78% 30%,rgba(212,169,60,.16),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(90,200,250,.07),transparent 70%)}
+.hx-water{position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;opacity:.55}
+.hx-water svg{width:100%;height:100%;display:block}.hx-water path{fill:rgba(255,255,255,.025)}.hx-water path+path{fill:rgba(212,169,60,.035)}
+.hx-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hx-kick{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.hx-copy h1{font-size:clamp(44px,7.4vw,88px);line-height:1;letter-spacing:-.035em}
+.hx-g{background:linear-gradient(100deg,#f7e3a6 0%,#d4a93c 45%,#a87b1e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hx-copy .lead{max-width:26em}
+.hx-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hx-btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:600;cursor:pointer;min-height:46px;transition:transform .2s,background .2s}
+.hx-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.hx-btn.pri{border:0;background:var(--gold);color:#000}.hx-btn.pri:hover{background:#e3b341}
+.hx-btn.sec{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:var(--ink)}.hx-btn.sec:hover{background:rgba(255,255,255,.1)}
+@media(hover:hover){.hx-btn:hover{transform:translateY(-1px)}}
+.hx-art{position:relative;display:flex;justify-content:center;align-items:center;aspect-ratio:1}
+.hx-art .crest{position:relative;width:min(100%,340px);margin:0;filter:drop-shadow(0 20px 50px rgba(212,169,60,.25))}
+.hx-halo{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,rgba(212,169,60,.22),transparent 65%);border:1px solid rgba(212,169,60,.18);box-shadow:0 0 0 28px rgba(212,169,60,.04),0 0 0 56px rgba(212,169,60,.025)}
+.hx-band{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hx-band div{padding:22px 4px 20px 22px;border-left:1px solid var(--line)}.hx-band div:first-child{border-left:0;padding-left:0}
+.hx-band b{display:block;font-size:clamp(34px,4.6vw,52px);font-weight:700;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.hx-band span{display:block;margin-top:8px;color:var(--mut);font-size:14px}
+.hx-spot{position:relative;overflow:hidden;border-radius:28px;padding:clamp(22px,3.4vw,40px);background:linear-gradient(160deg,#1c1a14 0%,#141415 45%,#101011 100%);border:1px solid rgba(212,169,60,.22)}
+.hx-spot::after{content:"";position:absolute;right:-10%;top:-40%;width:60%;height:120%;background:radial-gradient(closest-side,rgba(212,169,60,.16),transparent);pointer-events:none}
+.hx-spot h2{max-width:22em}.hx-spot .sub{margin:4px 0 0}
+.hx-kpis{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 0}
+.hx-kpis div{background:rgba(255,255,255,.045);border-radius:16px;padding:14px 16px}
+.hx-kpis b{display:block;font-size:clamp(26px,3.2vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.hx-kpis b small,.hx-tm b small{font-size:.6em;font-weight:600;margin-left:1px}
+.hx-kpis span{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.hx-lbl{position:relative;margin:24px 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.hx-hl{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hx-hl a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);text-decoration:none;transition:background .2s}
+.hx-hl a:hover{background:rgba(255,255,255,.06)}
+.hx-hl-t{flex:1;min-width:0}.hx-hl-t b,.hx-who b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-hl-t small,.hx-who small{display:block;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.hx-chip{flex:none;font-size:13px;font-weight:700;color:#000;background:var(--up);border-radius:10px;padding:3px 9px;font-variant-numeric:tabular-nums}.hx-chip.mut{background:var(--s3);color:var(--mut)}
+.hx-av{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,#111);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent)}
+.hx-head{display:flex;flex-direction:column}
+.hx-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+
+.hx-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;background:var(--s1);border-radius:24px;padding:22px 22px 18px;border:1px solid transparent;transition:transform .25s,border-color .25s}
+.hx-tile::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 100% 0%,color-mix(in srgb,var(--ac) 24%,transparent),transparent 70%);pointer-events:none}
+.hx-tile::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ac)}
+@media(hover:hover){.hx-tile:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 40%,transparent)}}
+.hx-tile-top{position:relative;display:flex;justify-content:space-between;align-items:center}
+.hx-tile h3{font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--ac)}
+.hx-go{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--s3);color:var(--ink);font-size:20px;line-height:1;padding-bottom:2px}
+.hx-tile-s{position:relative;margin:2px 0 0;color:var(--mut);font-size:14px}
+.hx-faces{position:relative;display:flex;align-items:center;margin-top:16px}.hx-faces .hx-av{width:36px;height:36px;font-size:11px;letter-spacing:0;margin-left:-6px;box-shadow:0 0 0 2px var(--s1)}.hx-faces .hx-av:first-child{margin-left:0}
+.hx-faces .more{color:var(--mut);background:var(--s3);border-color:transparent}
+.hx-tm{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:18px}
+.hx-tm b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.hx-tm span{display:block;color:var(--mut);font-size:12px;line-height:1.25}
+.hx-tile .mini{height:36px;margin-top:16px}
+.hx-bars{display:flex;align-items:stretch;gap:6px;height:220px;margin-top:8px;padding-top:24px}
+.hx-bar{position:relative;flex:1;display:flex;flex-direction:column;border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}
+.hx-col{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line)}
+.hx-col i{display:block;width:min(100%,34px);background:linear-gradient(180deg,#e3b341,#a87b1e);border-radius:4px 4px 0 0;opacity:.55;transition:opacity .2s}
+.hx-bar.top .hx-col i,.hx-bar:hover .hx-col i,.hx-bar:focus-visible .hx-col i{opacity:1}
+.hx-col em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:13px;font-weight:700;color:var(--ink);top:-20px}
+.hx-bar.top .hx-col em{top:auto;bottom:calc(100% - 0px)}
+.hx-m{display:block;text-align:center;font-size:12px;color:var(--dim);margin-top:8px;line-height:1.2;white-space:nowrap}.hx-m small{display:block;font-size:11px;opacity:.7}
+.hx-tip{position:absolute;bottom:calc(100% - 10px);left:50%;transform:translateX(-50%);background:#3a3a3c;border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.35;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .15s;z-index:3;text-align:left;color:var(--mut)}
+.hx-tip b{display:block;color:var(--ink);font-size:15px}
+.hx-bar:hover .hx-tip,.hx-bar:focus .hx-tip{opacity:1}
+.hx-bar:first-child .hx-tip{left:0;transform:none}.hx-bar:last-child .hx-tip{left:auto;right:0;transform:none}
+.hx-list{list-style:none;margin:0;padding:0}
+.hx-list li+li{border-top:1px solid var(--line)}
+.hx-list a{display:flex;align-items:center;gap:12px;padding:11px 0;text-decoration:none}
+.hx-rk{flex:none;width:18px;color:var(--dim);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.hx-who{flex:1;min-width:0}
+.hx-val{flex:none;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.hx-val small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+body.anim .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+body.anim .rv.in{opacity:1;transform:none}
+@media(max-width:760px){
+ .hx-grid{grid-template-columns:minmax(0,1fr)}.hx-art{order:-1;aspect-ratio:auto;justify-content:flex-start;width:150px;height:150px}.hx-art .crest{width:130px}.hx-halo{inset:-6px}
+ .hx-hero{padding-top:26px}.hx-cta{margin-top:22px}.hx-btn{flex:1;justify-content:center;padding:12px 14px}
+ .hx-band{grid-template-columns:repeat(2,minmax(0,1fr))}.hx-band div{padding:16px 0 14px 16px}.hx-band div:nth-child(3){border-left:0;padding-left:0}.hx-band div:nth-child(n+3){border-top:1px solid var(--line)}
+ .hx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hx-hl{grid-template-columns:minmax(0,1fr)}
+ .hx-tiles{gap:10px}.hx-tile{padding:18px 16px 14px;border-radius:20px}.hx-tm b{font-size:20px}.hx-tm span{font-size:11px}
+ .hx-bars{gap:3px;height:180px}.hx-bar.odd .hx-m{visibility:hidden}.hx-col i{border-radius:3px 3px 0 0}
+ .hx-spot{border-radius:22px}
+}
+@media(max-width:420px){.hx-tiles{grid-template-columns:minmax(0,1fr)}.hx-faces .hx-av{width:30px;height:30px}}
+@media print{.hx-cta,.hx-water,.hx-halo{display:none}.hx-spot,.hx-tile{background:#fff;border:1px solid #ccc}body.anim .rv{opacity:1;transform:none}}
+/* EXTRA PAGES */
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero.pg{padding-bottom:clamp(18px,3vw,30px)}.hero.pg h1{font-size:clamp(38px,5.6vw,60px)}
+.flt .fl,.calc .fl{margin:16px 0 8px;font-size:13px;color:var(--dim);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--s2);color:var(--mut);font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.chips button:hover{color:var(--ink)}.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#000;font-weight:600}
+.fin{width:100%;font:inherit;font-size:16px;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--ink);margin-top:6px}
+select.fin{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 20px,calc(100% - 15px) 20px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.cnt{color:var(--mut);font-size:14px;margin:22px 0 8px}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+@media(max-width:760px){.plist{grid-template-columns:minmax(0,1fr)}}
+.prow{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+.prow:hover .hx-who b{color:var(--ac)}
+.prow-r{text-align:right;font-size:13px;white-space:nowrap}.prow-r small{display:block;color:var(--dim);font-size:12px}
+.cv{width:16px;height:16px;color:var(--dim)}
+.evb+.evb{margin-top:18px}.evb h3{font-size:15px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.evb ol{list-style:none;margin:0;padding:0}.evb li+li{border-top:1px solid var(--line)}
+.evb a{display:flex;align-items:center;gap:12px;padding:9px 0;text-decoration:none}
+.md{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:13px;font-weight:700;background:var(--s3);color:var(--mut)}
+.md.m1{background:#d4a93c;color:#000}.md.m2{background:#c7c7cc;color:#000}.md.m3{background:#b87333;color:#000}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.tl{grid-template-columns:minmax(0,1fr)}}
+.tli{display:flex;align-items:center;gap:16px;padding:18px;border-radius:20px;background:var(--s1);text-decoration:none;border:1px solid transparent;transition:border-color .2s,background .2s}
+.tli:hover{border-color:rgba(212,169,60,.4);background:var(--s2)}
+.tlic{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:rgba(212,169,60,.13);color:var(--gold);flex:none}.tlic .ic{width:26px;height:26px}
+.tlt{flex:1}.tlt b{display:block;font-size:17px;font-weight:600}.tlt small{display:block;color:var(--mut);font-size:14px;line-height:1.35;margin-top:2px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc .frm label{display:block;margin-top:16px;font-size:13px;color:var(--dim);font-weight:600}
+.calc .out{background:linear-gradient(160deg,#1c1a14,#141415);border:1px solid rgba(212,169,60,.25);border-radius:20px;padding:24px;text-align:center}
+.calc .out b{display:block;font-size:clamp(48px,8vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--gold)}
+.calc .out span{color:var(--mut);font-size:14px}
+#ptg,.zo{grid-column:1/-1}
+.tg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.tg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tg div{background:var(--s2);border-radius:14px;padding:12px}.tg b{display:block;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}.tg span{color:var(--mut);font-size:12px}
+.cmpsel{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmpsel label{font-size:13px;color:var(--dim);font-weight:600}
+@media(max-width:560px){.cmpsel{grid-template-columns:minmax(0,1fr)}}
+.chd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin:22px 0 8px;text-align:center}
+.ch .hx-av{width:48px;height:48px;font-size:16px;margin:0 auto 6px}.ch b{display:block;font-weight:600}.ch small{display:block;color:var(--mut);font-size:12px}
+.score b{display:block;font-size:34px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.score i{font-style:normal;color:var(--dim);margin:0 6px}.score small{color:var(--mut);font-size:12px}
+.cmpt{width:100%;font-variant-numeric:tabular-nums}.cmpt td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmpt .n{text-align:center;font-size:17px;width:34%}.cmpt .ce{text-align:center;color:var(--mut);font-size:14px}.cmpt .ce small{display:block;font-size:12px;color:var(--dim)}
+.links .sep{flex:none;width:1px;background:var(--line);margin:6px 4px}
+.tabbar{display:none}
+@media(max-width:760px){
+ .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(10,10,11,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;text-decoration:none;color:var(--dim);font-size:11px;font-weight:500;min-height:48px}
+ .tabbar a[aria-current=page]{color:var(--gold)}
+ .endpad{height:calc(96px + env(safe-area-inset-bottom,0px))}
+ .upd{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+ .links .x{display:none}
+}
+@media print{.tabbar{display:none!important}}
+/* TEAM PAGE v2 */
+.brand span{display:none}.srch{flex:0 1 190px}
+.hero.tp{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 10%,transparent),transparent 80%)}
+.tp-k{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mut);font-weight:500;margin:0 0 10px}.tp-k i{width:28px;height:3px;border-radius:2px;background:var(--ac)}
+.hero.tp h1{font-size:clamp(40px,6vw,68px)}
+.hero.tp .hx-band b{font-size:clamp(28px,3.8vw,42px)}
+.tp-h{margin-bottom:14px}.tp-h .sub{margin:0}
+.tp-hr{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap}.tp-hr>div{flex:1 1 380px}
+.tp-hr .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.tp-list{list-style:none;margin:0;padding:0}
+.tp-list li+li{border-top:1px solid var(--line)}
+.tp-list a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 92px;gap:18px;align-items:center;padding:12px 0;text-decoration:none}
+.tp-n b{display:block;font-weight:600}.tp-n small{display:block;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+@media(hover:hover){.tp-list a:hover .tp-n b{color:var(--ac)}}
+.tp-bar{height:6px;border-radius:3px;background:var(--s3);overflow:hidden}.tp-bar i{display:block;height:100%;border-radius:3px;background:var(--ac)}
+.tp-v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.tp-v small{display:block;font-weight:400;font-size:12px;color:var(--up)}
+@media(max-width:600px){.tp-list a{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;gap:8px 12px}.tp-bar{grid-column:1/-1;grid-row:2}}
+.tdot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ac)}
 @media print{.nav,.skip,.tabs,.shr,.zb,.pn,.back,#inst,details{display:none!important}body,html{background:#fff;color:#000}.panel,.lc,.kv div,.stat,.card,.tile{background:#fff;border:1px solid #ccc}.lead,.sub,.meta,td small,.kv span,.stat span{color:#333}.hero.team,.tile::before{background:none}h1{color:#000!important}.up{color:#0a7d32}a{text-decoration:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -243,7 +402,7 @@ const EVTR={FR:'Serbest',BK:'Sırtüstü',BR:'Kurbağalama',FLY:'Kelebek',IM:'Ka
 const evLong=e=>{const [d,s]=e.split(' ');return `${d} m ${EVTR[s]||s}`};
 const pool=c=>c==='SCM'?' (25 m)':'';
 const COL={perf:'#e3b341',alp:'#5ac8fa',arda:'#ff7a6b',ceren:'#c58af9'};
-const TEAMS=(D.teams||[]).map(t=>({...t,short:t.name.replace(/^Team /,''),col:COL[t.id]||'#d4a93c'}));
+const TEAMS=(D.teams||[]).map(t=>({...t,short:t.name,col:COL[t.id]||'#d4a93c'}));
 const TM=Object.fromEntries(TEAMS.map(t=>[t.id,t]));
 const thisYear=new Date().getFullYear();
 const diffTxt=d=>Math.abs(d)<0.005?'aynı':(d<0?'−':'+')+Math.abs(d).toFixed(2);
@@ -277,7 +436,7 @@ const teamOf=a=>TM[a.team]||TEAMS[0];
 const acc=a=>`style="--ac:${teamOf(a).col}"`;
 
 function centerLink(){const c=$('#links'),a=c&&c.querySelector('[aria-current]');if(c)c.classList.toggle('fade',c.scrollWidth>c.clientWidth+2&&c.scrollLeft+c.clientWidth<c.scrollWidth-4);if(a&&c.scrollWidth>c.clientWidth)c.scrollLeft=a.offsetLeft-(c.clientWidth-a.offsetWidth)/2}
-function links(cur){setTimeout(centerLink,0);$('#links').innerHTML=`<a href="#" ${!cur?'aria-current="page"':''}>Genel bakış</a>`+TEAMS.map(t=>`<a href="#t-${esc(t.id)}" style="--ac:${t.col}" ${cur===t.id?'aria-current="page"':''}>${esc(t.short)}</a>`).join('')}
+function links(cur){setTimeout(centerLink,0);const tb=document.querySelector('.tabbar'),tc=cur===''?'':['sporcular','en-iyiler'].includes(cur)?cur:null;if(tb)tb.outerHTML=tabbar(tc);else document.body.insertAdjacentHTML('beforeend',tabbar(tc));$('#links').innerHTML=`<a href="#" ${!cur?'aria-current="page"':''}>Genel bakış</a>`+TEAMS.map(t=>`<a href="#t-${esc(t.id)}" style="--ac:${t.col}" ${cur===t.id?'aria-current="page"':''}>${esc(t.short)}</a>`).join('')+'<span class="sep x"></span>'+[['sporcular','Sporcular'],['en-iyiler','En iyiler']].map(([h,l])=>`<a class="x" href="#${h}" ${cur===h?'aria-current="page"':''}>${l}</a>`).join('')}
 
 function improvers(list,n){const imp=[];list.forEach(a=>a.ss.forEach(s=>{if(s.sw.length>1&&s.gain>0.004)imp.push({a,s})}));imp.sort((p,q)=>q.s.gainPct-p.s.gainPct);
   return imp.length?`<ul class="rows">${imp.slice(0,n).map(({a,s})=>`<li ${acc(a)}><a href="#s-${esc(a.id)}~${esc(s.k)}"><span><span class="nm"><i class="dot"></i>${esc(a.name)}</span><span class="ds">${esc(evLong(s.ev))}${pool(s.c)} · ${fmt(s.first.s)} → ${fmt(s.pb.s)}</span></span><span class="v up">−${s.gain.toFixed(2)} sn<small>%${s.gainPct.toFixed(1)} daha hızlı</small></span></a></li>`).join('')}</ul>`:'<p class="empty">Karşılaştırılacak ikinci yarış yok.</p>'}
@@ -286,35 +445,116 @@ function recent(list,n){const r=[];list.forEach(a=>a.ss.forEach(s=>s.sw.forEach(
   return r.length?`<ul class="rows">${r.slice(0,n).map(({a,s,w,p,pct})=>`<li ${acc(a)}><a href="#s-${esc(a.id)}~${esc(s.k)}"><span><span class="nm"><i class="dot"></i>${esc(a.name)}</span><span class="ds">${esc(evLong(s.ev))}${pool(s.c)} · ${fmtD(w.d)} · ${fmt(w.s)}${p?`, önceki ${fmt(p.s)}`:''}</span></span>${p?`<span class="v ${pct>0.004?'up':'mutd'}">${pct>0.004?'−':pct<-0.004?'+':''}%${Math.abs(pct).toFixed(1)}<small>${pct>0.004?'daha hızlı':pct<-0.004?'daha yavaş':'aynı'}</small></span>`:'<span class="v mutd">ilk<small>yarış</small></span>'}</a></li>`).join('')}</ul>`:'<p class="empty">Henüz yarış yok.</p>'}
 const statOf=list=>{const sw=list.reduce((m,a)=>m+a.n,0),multi=list.reduce((m,a)=>m+a.multi,0),up=list.reduce((m,a)=>m+a.up,0),pbn=list.reduce((m,a)=>m+a.pbn,0);const meets=new Set(list.flatMap(a=>a.swims.map(w=>w.meet)));return {sw,multi,up,pbn,meets:meets.size,pct:multi?Math.round(up/multi*100):0}};
 
+/* HOME v2 (Dec 2026): website-style overview. Only home() uses the hx- classes. */
+const ini=n=>String(n||'').split(' ').filter(p=>p&&!/\.$/.test(p)).slice(0,2).map(p=>p[0]).join('').toLocaleUpperCase('tr')||'?';
+const av=a=>`<i class="tdot" style="--ac:${teamOf(a).col}" aria-hidden="true"></i>`;
+function latestMeet(){const M={};D.athletes.forEach(a=>a.ss.forEach(s=>{const by={};s.sw.forEach(w=>{if(!by[w.meet]||w.s<by[w.meet].s)by[w.meet]=w});for(const k in by){const w=by[k],m=M[k]=M[k]||{name:k,d0:w.d,d1:w.d,rows:[],ath:new Set()};
+  s.sw.forEach(x=>{if(x.meet===k){if(x.d<m.d0)m.d0=x.d;if(x.d>m.d1)m.d1=x.d}});const p=prevOf(s,w),prior=s.sw.filter(x=>x.meet!==k&&x.d<=w.d);
+  m.rows.push({a,s,w,p,pb:prior.length&&w.s<Math.min(...prior.map(x=>x.s))-0.001,pct:p?(p.s-w.s)/p.s*100:null});m.ath.add(a)}}));
+  return Object.values(M).sort((x,y)=>y.d1.localeCompare(x.d1))[0]||null}
+function spotlight(){const m=latestMeet();if(!m)return'';const pbn=m.rows.filter(r=>r.pb).length,cmp=m.rows.filter(r=>r.p),fast=cmp.filter(r=>r.pct>0.004).length;
+  const top=cmp.filter(r=>r.pct>0.004).sort((x,y)=>y.pct-x.pct).slice(0,4);const pick=top.length?top:m.rows.slice().sort((x,y)=>x.w.s-y.w.s).slice(0,4);
+  const dd=m.d0===m.d1?fmtD(m.d1):(m.d0.slice(0,7)===m.d1.slice(0,7)?`${+m.d0.slice(8)}–${fmtD(m.d1)}`:`${fmtD(m.d0)} – ${fmtD(m.d1)}`);
+  return `<section class="w sec rv" aria-labelledby="hxs"><div class="hx-spot"><div class="hx-spot-h"><p class="hx-kick">Son yarışma</p><h2 id="hxs">${esc(m.name)}</h2><p class="sub">${dd}</p></div>
+  <div class="hx-kpis"><div><b>${m.ath.size}</b><span>sporcu</span></div><div><b>${m.rows.length}</b><span>branşta yüzüldü</span></div><div><b class="up">${pbn}</b><span>yeni en iyi derece</span></div><div><b>${cmp.length?Math.round(fast/cmp.length*100):0}<small>%</small></b><span>öncekinden hızlı</span></div></div>
+  <p class="hx-lbl">${top.length?'Öne çıkanlar':'Bu yarışmada yüzenler'}</p><div class="hx-hl">${pick.map(r=>`<a href="#s-${esc(r.a.id)}~${esc(r.s.k)}" style="--ac:${teamOf(r.a).col}">${av(r.a)}<span class="hx-hl-t"><b>${esc(r.a.name)}</b><small>${esc(r.s.ev)}${r.s.c==='SCM'?' · 25 m':''} · ${fmt(r.w.s)}</small></span>${r.p?`<span class="hx-chip ${r.pct>0.004?'':'mut'}">${r.pct>0.004?'−':'+'}%${Math.abs(r.pct).toFixed(1)}</span>`:'<span class="hx-chip mut">ilk</span>'}</a>`).join('')}</div></div></section>`}
+function pulse(){const cnt={},pbc={};D.athletes.forEach(a=>a.ss.forEach(s=>{let b=Infinity;s.sw.forEach((w,i)=>{const k=w.d.slice(0,7);cnt[k]=(cnt[k]||0)+1;if(w.s<b-0.001){if(i)pbc[k]=(pbc[k]||0)+1;b=w.s}})}));
+  const ks=Object.keys(cnt).sort();if(!ks.length)return'';const st=(D.seasonStart||ks[0]).slice(0,7);const ms=[];let [y,mo]=st.split('-').map(Number);const end=new Date().toISOString().slice(0,7)>ks[ks.length-1]?new Date().toISOString().slice(0,7):ks[ks.length-1];
+  while(`${y}-${String(mo).padStart(2,'0')}`<=end){ms.push(`${y}-${String(mo).padStart(2,'0')}`);mo++;if(mo>12){mo=1;y++}}
+  const mx=Math.max(...ms.map(k=>cnt[k]||0),1),top=ms.reduce((b,k)=>(cnt[k]||0)>(cnt[b]||0)?k:b,ms[0]);
+  return `<section class="w sec rv" aria-labelledby="hxp"><div class="panel"><h2 id="hxp">Sezon nabzı</h2><p class="sub">Ay ay yüzülen bireysel yarış sayısı. Bir sütuna dokununca ayrıntı görünür.</p>
+  <div class="hx-bars" role="list">${ms.map((k,i)=>{const n=cnt[k]||0,p=pbc[k]||0,[yy,m2]=k.split('-');return `<button class="hx-bar${k===top?' top':''}${i%2?' odd':''}" role="listitem" type="button" aria-label="${AY[m2-1]} ${yy}: ${n} yarış, ${p} yeni en iyi derece"><span class="hx-col"><i style="height:${n?Math.max(3,n/mx*100):0}%"></i>${k===top?`<em>${n}</em>`:''}</span><span class="hx-m">${AY[m2-1]}${m2==='01'||i===0?`<small>${yy.slice(2)}</small>`:''}</span><span class="hx-tip"><b>${n} yarış</b>${AY[m2-1]} ${yy}${p?`<br><span class="up">${p} yeni en iyi</span>`:''}</span></button>`}).join('')}</div></div></section>`}
+function hxList(rows){return `<ol class="hx-list">${rows.join('')}</ol>`}
+function hxImprovers(n){const imp=[];D.athletes.forEach(a=>a.ss.forEach(s=>{if(s.sw.length>1&&s.gain>0.004)imp.push({a,s})}));imp.sort((p,q)=>q.s.gainPct-p.s.gainPct);
+  return imp.length?hxList(imp.slice(0,n).map(({a,s},i)=>`<li><a href="#s-${esc(a.id)}~${esc(s.k)}"><span class="hx-rk">${i+1}</span>${av(a)}<span class="hx-who"><b>${esc(a.name)}</b><small>${esc(s.ev)}${s.c==='SCM'?' · 25 m':''} · ${fmt(s.first.s)} → ${fmt(s.pb.s)}</small></span><span class="hx-val up">−%${s.gainPct.toFixed(1)}<small>−${s.gain.toFixed(2)} sn</small></span></a></li>`)):'<p class="empty">Karşılaştırılacak ikinci yarış yok.</p>'}
+function hxRecent(n){const r=[];D.athletes.forEach(a=>a.ss.forEach(s=>s.sw.forEach(w=>{const p=prevOf(s,w);r.push({a,s,w,p,pct:p?(p.s-w.s)/p.s*100:null})})));
+  r.sort((x,y)=>y.w.d.localeCompare(x.w.d)||(y.pct??-1e9)-(x.pct??-1e9));
+  return r.length?hxList(r.slice(0,n).map(({a,s,w,p,pct})=>`<li><a href="#s-${esc(a.id)}~${esc(s.k)}">${av(a)}<span class="hx-who"><b>${esc(a.name)}</b><small>${esc(s.ev)}${s.c==='SCM'?' · 25 m':''} · ${fmt(w.s)} · ${fmtD(w.d).replace(/ \d{4}$/,'')}</small></span>${p?`<span class="hx-val ${pct>0.004?'up':'mutd'}">${pct>0.004?'−':pct<-0.004?'+':''}%${Math.abs(pct).toFixed(1)}<small>önceki ${fmt(p.s)}</small></span>`:'<span class="hx-val mutd">ilk<small>yarış</small></span>'}</a></li>`)):'<p class="empty">Henüz yarış yok.</p>'}
 function home(){
   links('');const st=statOf(D.athletes);
   const tiles=TEAMS.map(t=>{const L=D.athletes.filter(a=>a.team===t.id),s=statOf(L);const meds=L.map(a=>a.med||0).sort((x,y)=>y-x);const mx=Math.max(...meds,1);
-    return `<a class="tile" href="#t-${esc(t.id)}" style="--ac:${t.col}"><h3>${esc(t.name)}</h3><p>${L.length} sporcu · ${s.sw} yarış · ${s.pbn} yeni en iyi derece</p><div class="big"><b>%${s.pct}</b><span>birden fazla yüzülen<br>branşlarda gelişim</span></div><div class="mini" aria-hidden="true">${meds.map(m=>`<i style="height:${Math.max(4,m/mx*100)}%"></i>`).join('')}</div><span class="more">Takım sayfası ›</span></a>`}).join('');
-  $('#main').innerHTML=`<section class="hero"><div class="w"><img class="crest" src="${LOGO}" alt="Yenimahalle Belediyesi Spor Kulübü logosu"><p class="eyebrow">Yenimahalle Belediyesi SK · Yüzme</p><h1>Sporcu gelişim takibi</h1><p class="lead">Dört takımda <b>${D.athletes.length} sporcu</b>. Eylül 2025’ten bugüne <b>${st.sw} yarış</b>, her biri branş branş izleniyor.</p>
-    <div class="stats"><div class="stat"><b>${D.athletes.length}</b><span>sporcu</span></div><div class="stat"><b>${st.sw}</b><span>bireysel yarış</span></div><div class="stat"><b>${st.meets}</b><span>yarışma</span></div><div class="stat"><b>${st.pbn}</b><span>kez kendi en iyi derecesini geçti</span></div></div></div></section>
-  <section class="w"><h2>Takımlar</h2><p class="sub">Her antrenörün kendi takımı. Çubuklar, takımdaki her sporcunun branşlarındaki ortalama gelişimini gösterir.</p><div class="tiles">${tiles}</div></section>
-  <section class="w sec"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Bir branştaki ilk yarışından en iyi derecesine.</p>${improvers(D.athletes,8)}</div><div class="panel"><h2>En son yüzenler</h2><p class="sub">Eklenme tarihine göre son yarışlar ve aynı branştaki önceki derecesine göre değişim.</p>${recent(D.athletes,8)}</div></div></section>${D.updated?`<p class="w stamp">Güncellendi ${esc(fmtD(D.updated))}</p>`:''}`;
+        return `<a class="hx-tile" href="#t-${esc(t.id)}" style="--ac:${t.col}"><div class="hx-tile-top"><h3>${esc(t.short)}</h3><span class="hx-go" aria-hidden="true">›</span></div><p class="hx-tile-s">${L.length} sporcu</p>
+      <div class="hx-tm"><div><b>${s.pct}<small>%</small></b><span>branşta gelişim</span></div><div><b>${s.pbn}</b><span>yeni en iyi</span></div><div><b>${s.sw}</b><span>yarış</span></div></div>
+      <div class="mini" aria-hidden="true">${meds.map(m=>`<i style="height:${Math.max(4,m/mx*100)}%"></i>`).join('')}</div></a>`}).join('');
+  $('#main').innerHTML=`<section class="hx-hero"><div class="hx-water" aria-hidden="true"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 120 C150 90 300 150 450 120 S750 90 900 120 1200 140 1200 140 V200 H0Z"/><path d="M0 150 C200 125 350 175 600 150 S950 125 1200 160 V200 H0Z"/></svg></div>
+    <div class="w hx-grid"><div class="hx-copy"><p class="hx-kick">Yenimahalle Belediyesi SK · Yüzme</p><h1>Sporcu gelişim <span class="hx-g">takibi</span></h1>
+    <p class="lead">Dört antrenör takımında <b>${D.athletes.length} sporcu</b>. Eylül 2025’ten bugüne her yarış, her branş, her saniye.</p>
+    <div class="hx-cta"><button class="hx-btn pri" type="button" id="hxt">Takımları keşfet</button><button class="hx-btn sec" type="button" id="hxq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Sporcu ara</button></div></div>
+    <div class="hx-art"><span class="hx-halo" aria-hidden="true"></span><img class="crest" src="${LOGO}" alt="Yenimahalle Belediyesi Spor Kulübü logosu"></div></div>
+    <div class="w"><div class="hx-band"><div><b data-n="${D.athletes.length}">${D.athletes.length}</b><span>sporcu</span></div><div><b data-n="${st.sw}">${st.sw}</b><span>bireysel yarış</span></div><div><b data-n="${st.meets}">${st.meets}</b><span>yarışma</span></div><div><b data-n="${st.pbn}">${st.pbn}</b><span>yeni en iyi derece</span></div></div></div></section>
+  ${spotlight()}
+  <section class="w sec rv" id="takimlar" aria-labelledby="hxt2"><div class="hx-head"><h2 id="hxt2">Takımlar</h2><p class="sub">Her antrenörün kendi takımı. Çubuklar, her sporcunun branşlarındaki ortalama gelişimini gösterir.</p></div><div class="hx-tiles">${tiles}</div></section>
+  <section class="w sec rv"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Bir branştaki ilk yarışından en iyi derecesine.</p>${hxImprovers(6)}</div><div class="panel"><h2>En son yüzenler</h2><p class="sub">Son yarışlar ve aynı branştaki önceki dereceye göre değişim.</p>${hxRecent(6)}</div></div></section>${D.updated?`<p class="w stamp">Güncellendi ${esc(fmtD(D.updated))}</p>`:''}`;
+  $('#hxt').onclick=()=>$('#takimlar').scrollIntoView({behavior:'smooth',block:'start'});
+  $('#hxq').onclick=()=>{scrollTo({top:0,behavior:'smooth'});$('#q').focus()};
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!still){document.querySelectorAll('.hx-band b[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1&&b.isConnected)requestAnimationFrame(f)};b.textContent='0';requestAnimationFrame(f)})}
+  if(!still&&'IntersectionObserver' in window){document.body.classList.add('anim');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
 }
+/* EXTRA PAGES (draft, Dec 2026): Sporcular, En iyiler, Araçlar (+ tools). Ideas from coach apps, our own look + data. */
+const IC={
+ swim:'<path d="M3 17c2 0 2-1.5 4.5-1.5S9.5 17 12 17s2.5-1.5 4.5-1.5S19 17 21 17"/><path d="M3 20.5c2 0 2-1.5 4.5-1.5s2 1.5 4.5 1.5 2.5-1.5 4.5-1.5 2.5 1.5 4.5 1.5"/><circle cx="16" cy="6" r="2"/><path d="m6 13 4-5 4 2 3 3"/>',
+ people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.6 0 4.4 1.4 5 4"/>',
+ trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9.5 17h5"/>',
+ tools:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="m4 4 5 5M3 7l4-4"/>',
+ home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
+ swap:'<path d="M4 8h14l-4-4M20 16H6l4 4"/>',
+ gauge:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 13 4-5"/><circle cx="12" cy="14" r="1.4"/>',
+ zones:'<path d="M4 20V14M9 20V10M14 20V6M19 20V3"/>',
+ scale:'<path d="M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/>',
+ chev:'<path d="m9 5 7 7-7 7"/>'};
+const ico=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const GTR={M:'Erkek',F:'Kız'};
+const chips=(k,opts,cur)=>`<div class="chips" role="group" data-k="${k}">${opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}" aria-pressed="${String(v)===String(cur)}">${esc(l)}</button>`).join('')}</div>`;
+const onChips=(root,f)=>root.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(c.dataset.k,b.dataset.v)}));
+const pageHead=(kick,title,lead)=>`<section class="hero pg"><div class="w"><p class="hx-kick">${kick}</p><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}</div></section>`;
+const years=()=>[...new Set(D.athletes.map(a=>a.by).filter(Boolean))].sort((x,y)=>y-x);
+
+function athletesPage(){links('sporcular');const F={team:'',by:'',g:'',q:''};
+  $('#main').innerHTML=pageHead('Kulüp','Sporcular',`Dört takımda <b>${D.athletes.length} sporcu</b>. Takıma, doğum yılına ya da cinsiyete göre süz.`)+
+  `<section class="w"><div class="panel flt"><input class="fin" id="fq" type="search" placeholder="İsimle ara" aria-label="İsimle ara" autocomplete="off">
+  <p class="fl">Takım</p>${chips('team',[['','Tümü'],...TEAMS.map(t=>[t.id,t.short])],'')}
+  <p class="fl">Doğum yılı</p>${chips('by',[['','Tümü'],...years().map(y=>[y,y])],'')}
+  <p class="fl">Cinsiyet</p>${chips('g',[['','Tümü'],['F','Kız'],['M','Erkek']],'')}</div>
+  <p class="cnt" id="fc"></p><div class="plist" id="fl"></div></section>`;
+  const draw=()=>{const v=norm(F.q),L=D.athletes.filter(a=>(!F.team||a.team===F.team)&&(!F.by||String(a.by)===F.by)&&(!F.g||a.g===F.g)&&(!v||a.key.includes(v))).sort((x,y)=>x.name.localeCompare(y.name,'tr'));
+    $('#fc').textContent=`${L.length} sporcu`;
+    $('#fl').innerHTML=L.length?L.map(a=>`<a class="prow" href="#s-${esc(a.id)}" style="--ac:${teamOf(a).col}">${av(a)}<span class="hx-who"><b>${esc(a.name)}</b><small>${esc(teamOf(a).short)}${a.by?' · '+a.by:''} · ${a.n} yarış</small></span><span class="prow-r">${a.pbn?`<span class="up">${a.pbn} yeni en iyi</span>`:''}<small>${a.lastD?fmtD(a.lastD):''}</small></span>${ico('chev','cv')}</a>`).join(''):'<p class="empty">Bu seçime uyan sporcu yok.</p>'};
+  onChips($('#main'),(k,v)=>{F[k]=v;draw()});$('#fq').addEventListener('input',e=>{F.q=e.target.value;draw()});draw()}
+
+function bestsPage(){links('en-iyiler');const F={g:'M',c:'LCM',by:''};
+  $('#main').innerHTML=pageHead('Kulüp','En iyiler','Eylül 2025’ten beri her branşta kulübün en hızlı üç derecesi ve en yüksek World Aquatics puanları.')+
+  `<section class="w"><div class="panel flt">${chips('g',[['M','Erkek'],['F','Kız']],'M')}<p class="fl">Havuz</p>${chips('c',[['LCM','50 m'],['SCM','25 m']],'LCM')}<p class="fl">Doğum yılı</p>${chips('by',[['','Tümü'],...years().map(y=>[y,y])],'')}</div></section>
+  <section class="w sec"><div class="two"><div class="panel"><h2>En yüksek puanlar</h2><p class="sub">Her sporcunun en yüksek World Aquatics puanı, 50 m havuz. Puanlar yarış sonuçlarından.</p><div id="bp"></div></div><div class="panel"><h2>Branş branş</h2><p class="sub">Her branşta ilk üç. Bir satıra dokununca sporcunun o branşı açılır.</p><div id="be"></div></div></div></section>`;
+  const draw=()=>{const L=D.athletes.filter(a=>a.g===F.g&&(!F.by||String(a.by)===F.by));
+    const pts=[];L.forEach(a=>{let t=null;a.ss.forEach(s=>{if(s.c!=='LCM')return;s.sw.forEach(w=>{if(w.pts&&(!t||w.pts>t.w.pts))t={a,s,w}})});if(t)pts.push(t)});pts.sort((x,y)=>y.w.pts-x.w.pts);
+    $('#bp').innerHTML=pts.length?hxList(pts.slice(0,10).map(({a,s,w},i)=>`<li><a href="#s-${esc(a.id)}~${esc(s.k)}"><span class="hx-rk">${i+1}</span>${av(a)}<span class="hx-who"><b>${esc(a.name)}</b><small>${esc(s.ev)} · ${fmt(w.s)} · ${fmtD(w.d)}</small></span><span class="hx-val">${w.pts}<small>puan</small></span></a></li>`)):'<p class="empty">Bu seçimde puanlı yarış yok.</p>';
+    const by={};L.forEach(a=>a.ss.forEach(s=>{if(s.c!==F.c)return;(by[s.ev]=by[s.ev]||[]).push({a,s})}));
+    const evs=ORDER.filter(e=>by[e]);
+    $('#be').innerHTML=evs.length?evs.map(e=>{const r=by[e].sort((x,y)=>x.s.pb.s-y.s.pb.s).slice(0,3);return `<div class="evb"><h3>${esc(evLong(e))}</h3><ol>${r.map(({a,s},i)=>`<li><a href="#s-${esc(a.id)}~${esc(s.k)}"><span class="md m${i+1}">${i+1}</span><span class="hx-who"><b>${esc(a.name)}</b><small>${a.by||''} · ${fmtD(s.pb.d)}</small></span><span class="hx-val">${fmt(s.pb.s)}</span></a></li>`).join('')}</ol></div>`}).join(''):'<p class="empty">Bu seçimde yarış yok.</p>'};
+  onChips($('#main'),(k,v)=>{F[k]=v;draw()});draw()}
+
+const tabbar=cur=>`<nav class="tabbar" aria-label="Alt menü">${[['','home','Genel'],['sporcular','people','Sporcular'],['en-iyiler','trophy','En iyiler']].map(([h,i,l])=>`<a href="#${h}"${cur===h?' aria-current="page"':''}>${ico(i)}<span>${l}</span></a>`).join('')}</nav>`;
 function teamPage(t){
   links(t.id);const L=D.athletes.filter(a=>a.team===t.id),st=statOf(L);
   const lastD=L.reduce((m,a)=>a.lastD>m?a.lastD:m,'');
-  // latest meet for the team
   const byMeet={};L.forEach(a=>a.swims.forEach(w=>{const m=byMeet[w.meet]=byMeet[w.meet]||{d:w.d,n:0,ath:new Set()};if(w.d>m.d)m.d=w.d;m.n++;m.ath.add(a)}));
   const lm=Object.entries(byMeet).sort((p,q)=>q[1].d.localeCompare(p[1].d))[0];
   let lastHtml='';
   if(lm){const rows=[];[...lm[1].ath].forEach(a=>{const LM=a.ss.flatMap(s=>{const ws=s.sw.filter(w=>w.meet===lm[0]);if(!ws.length)return[];const b=ws.reduce((m,w)=>w.s<m.s?w:m,ws[0]);const p=prevOf(s,b);const prior=s.sw.filter(x=>x.meet!==b.meet&&x.d<=b.d);return[{a,s,w:b,p,pb:prior.length&&b.s<Math.min(...prior.map(x=>x.s))-0.001}]});rows.push(...LM)});
     rows.sort((x,y)=>x.a.name.localeCompare(y.a.name,'tr')||x.s.ord-y.s.ord);const npb=rows.filter(r=>r.pb).length;
-    lastHtml=`<section class="w sec"><div class="panel"><h2>Son yarış</h2><p class="sub">${esc(lm[0])} · ${fmtD(lm[1].d)} · ${lm[1].ath.size} sporcu, ${rows.length} branş${npb?`, <span class="up">${npb} yeni en iyi derece</span>`:''}</p>
+    lastHtml=`<section class="w sec"><div class="tp-h"><h2>Son yarış</h2><p class="sub">${esc(lm[0])} · ${fmtD(lm[1].d)} · ${lm[1].ath.size} sporcu, ${rows.length} branş${npb?`, <span class="up">${npb} yeni en iyi derece</span>`:''}</p></div><div class="panel">
     <div class="scroll"><table class="cg c3"><thead><tr><th>Sporcu ve branş</th><th class="n">Derece</th><th class="n">Önceki</th><th class="n">Fark</th></tr></thead><tbody>${rows.map((r,i)=>{const rep=i&&rows[i-1].a===r.a;return `<tr class="click${!rep&&i?' grp':''}" data-href="#s-${esc(r.a.id)}~${esc(r.s.k)}"><td class="who full">${rep?'':`<b>${esc(r.a.name)}</b>`}<small><a href="#s-${esc(r.a.id)}~${esc(r.s.k)}">${esc(evLong(r.s.ev))}${pool(r.s.c)}</a></small></td><td class="n"><b>${fmt(r.w.s)}</b>${r.pb?'<small class="up">en iyi</small>':''}</td><td class="n">${r.p?fmt(r.p.s):'<span class="mutd">ilk yarış</span>'}</td><td class="n ${r.p&&r.w.s<r.p.s?'up':'mutd'}">${r.p?diffTxt(r.w.s-r.p.s):'<span class="ph">ilk</span>'}</td></tr>`}).join('')}</tbody></table></div></div></section>`}
-  const sorted=L.slice().sort((x,y)=>(y.med??-1)-(x.med??-1));const mx=Math.max(...L.map(a=>a.med||0),1);
-  const board=`<ul class="board">${sorted.map(a=>`<li><a href="#s-${esc(a.id)}"><span class="nm">${esc(a.name)}<small>${a.by||''}</small></span><span class="track" aria-hidden="true"><i style="width:${a.med?Math.max(2,a.med/mx*100):0}%"></i></span><span class="v">${a.med!=null?'%'+a.med.toFixed(1):'<span class="mutd">—</span>'}</span></a></li>`).join('')}</ul>`;
-  $('#main').innerHTML=`<div style="--ac:${t.col}"><section class="hero team"><div class="w"><p class="eyebrow">Antrenör takımı</p><h1 style="color:var(--ac)">${esc(t.name)}</h1><p class="lead"><b>${L.length} sporcu</b>, ${st.meets} yarışmada <b>${st.sw} yarış</b>. Birden fazla yüzülen ${st.multi} branşın ${st.up} tanesinde derece gelişti.</p>
-    <div class="stats"><div class="stat"><b>%${st.pct}</b><span>branşlarda gelişim</span></div><div class="stat"><b>${st.pbn}</b><span>yeni en iyi derece</span></div><div class="stat"><b>${st.sw}</b><span>bireysel yarış</span></div><div class="stat"><b>${lastD?fmtD(lastD).replace(/ \d{4}$/,''):'—'}</b><span>son yarış ${lastD?lastD.slice(0,4):''}</span></div></div></div></section>
-  <section class="w"><h2>Sporcular</h2><p class="sub">Doğum yılına göre. Sporcuya dokununca kendi sayfası açılır.</p><div class="cards">${L.slice().sort((x,y)=>(y.by||0)-(x.by||0)||x.name.localeCompare(y.name,'tr')).map(a=>`<a class="card" href="#s-${esc(a.id)}"><b>${esc(a.name)}</b><span>${a.by?a.by+' · ':''}${a.n} yarış<span class="br"> · ${a.ss.length} branş</span></span><em>${a.lastD?'Son yarış '+fmtD(a.lastD):'Yarış kaydı yok'}</em></a>`).join('')}</div></section>
-  <section class="w sec"><div class="panel"><h2>Takım gelişim tablosu</h2><p class="sub">Her sporcunun birden fazla yüzdüğü branşlarda ilk yarışından en iyi derecesine ortalama gelişimi (ortanca). Bir sporcuya dokununca kendi sayfası açılır.</p>${board}</div></section>
+  const mx=Math.max(...L.map(a=>a.med||0),1);
+  const SORT={med:(x,y)=>(y.med??-1)-(x.med??-1),by:(x,y)=>(y.by||0)-(x.by||0)||x.name.localeCompare(y.name,'tr'),name:(x,y)=>x.name.localeCompare(y.name,'tr')};
+  const roster=k=>L.slice().sort(SORT[k]).map(a=>`<li><a href="#s-${esc(a.id)}"><span class="tp-n"><b>${esc(a.name)}</b><small>${a.by||''}${a.by?' · ':''}${a.n} yarış · ${a.ss.length} branş · son ${a.lastD?fmtD(a.lastD):'—'}</small></span><span class="tp-bar" aria-hidden="true"><i style="width:${a.med?Math.max(2,a.med/mx*100):0}%"></i></span><span class="tp-v">${a.med!=null?'%'+a.med.toFixed(1):'<span class="mutd">—</span>'}${a.pbn?`<small>${a.pbn} yeni en iyi</small>`:''}</span></a></li>`).join('');
+  $('#main').innerHTML=`<div style="--ac:${t.col}"><section class="hero tp"><div class="w"><p class="tp-k"><i></i>Antrenör takımı</p><h1>${esc(t.name)}</h1><p class="lead"><b>${L.length} sporcu</b>, ${st.meets} yarışmada <b>${st.sw} yarış</b>. Birden fazla yüzülen ${st.multi} branşın ${st.up} tanesinde derece gelişti.</p>
+    <div class="hx-band"><div><b>%${st.pct}</b><span>branşlarda gelişim</span></div><div><b>${st.pbn}</b><span>yeni en iyi derece</span></div><div><b>${st.sw}</b><span>bireysel yarış</span></div><div><b>${lastD?fmtD(lastD).replace(/ \d{4}$/,''):'—'}</b><span>son yarış ${lastD?lastD.slice(0,4):''}</span></div></div></div></section>
+  <section class="w"><div class="tp-h tp-hr"><div><h2>Sporcular</h2><p class="sub">Çubuk, birden fazla yüzülen branşlarda ilk yarıştan en iyi dereceye ortalama gelişim (ortanca). Sporcuya dokununca kendi sayfası açılır.</p></div>${chips('sort',[['med','Gelişim'],['by','Doğum yılı'],['name','İsim']],'med')}</div><div class="panel"><ol class="tp-list" id="tpl">${roster('med')}</ol></div></section>
   ${lastHtml}
-  <section class="w sec"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Takımda branş bazında en büyük gelişim.</p>${improvers(L,6)}</div><div class="panel"><h2>En son yüzenler</h2><p class="sub">Eklenme tarihine göre son yarışlar ve aynı branştaki önceki derecesine göre değişim.</p>${recent(L,6)}</div></div></section>
+  <section class="w sec"><div class="two"><div class="panel"><h2>En çok gelişenler</h2><p class="sub">Takımda branş bazında en büyük gelişim.</p>${improvers(L,6)}</div><div class="panel"><h2>En son yüzenler</h2><p class="sub">Son yarışlar ve aynı branştaki önceki dereceye göre değişim.</p>${recent(L,6)}</div></div></section>
 </div>`;
+  onChips($('#main'),(k,v)=>{$('#tpl').innerHTML=roster(v)});
 }
 let cur=null,curEv=null;
 /* Alan tempoları (Sweetenham Alan 1-5; Taner 13 Dec 2026). Base = athlete's BEST 200 of the stroke in the data,
@@ -406,7 +646,9 @@ const ro=new ResizeObserver(()=>draw());
 function labels(){for(const t of document.querySelectorAll('table.stack,table.cg')){const hs=[...t.tHead.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=hs[i]||'')}}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
-  if(h.startsWith('t-')&&TM[h.slice(2)]){teamPage(TM[h.slice(2)])}
+  const PG={'sporcular':athletesPage,'en-iyiler':bestsPage};
+  if(PG[h]){cur=null;PG[h]()}
+  else if(h.startsWith('t-')&&TM[h.slice(2)]){teamPage(TM[h.slice(2)])}
   else if(h.startsWith('s-')){const [id,ev]=h.slice(2).split('~');const a=D.athletes.find(x=>x.id===id);if(a)athletePage(a,ev);else home()}
   else home();
   labels();
