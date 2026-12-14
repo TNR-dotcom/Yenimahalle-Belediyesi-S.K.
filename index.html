@@ -15,7 +15,7 @@
 <title>Yenimahalle Gelişim Takibi</title>
 <meta name="description" content="Yenimahalle Belediyesi SK yüzme takımlarının sporcu gelişim takibi: yarış dereceleri, en iyi dereceler ve gelişim grafikleri.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="build" content="20261214221428">
+<meta name="build" content="20261214224922">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://tnr-dotcom.github.io/Yenimahalle-Belediyesi-S.K./">
 <meta property="og:type" content="website">
@@ -301,13 +301,15 @@ body.anim .rv.in{opacity:1;transform:none}
 .hv{position:relative;overflow:hidden;isolation:isolate;padding:clamp(48px,8vw,112px) 0 clamp(28px,4vw,44px);text-align:center;background:#000}
 .hv-pool{position:absolute;left:-40%;right:-40%;top:22%;bottom:-6%;z-index:-2;perspective:520px;perspective-origin:50% 0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 18%,#000 55%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 18%,#000 55%)}
 .hv-floor{position:absolute;inset:0;transform:rotateX(58deg);transform-origin:50% 100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c' x='0' y='0'%3E%3CfeTurbulence type='turbulence' baseFrequency='.018 .026' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .6  0 0 0 0 .92  0 0 0 0 1  1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 .42 .1 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23c)'/%3E%3C/svg%3E") 0 0/420px 420px,linear-gradient(180deg,#020c11 0%,#06222d 50%,#0a3442 100%);display:grid;grid-template-columns:repeat(8,1fr)}
-.hv-floor::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c' x='0' y='0'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012 .02' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .6  0 0 0 0 .92  0 0 0 0 1  1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 .42 .1 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23c)'/%3E%3C/svg%3E") 120px 80px/520px 520px;opacity:.4;animation:hvc 18s ease-in-out infinite alternate}
+.hv-floor::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c' x='0' y='0'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012 .02' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .6  0 0 0 0 .92  0 0 0 0 1  1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 .42 .1 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23c)'/%3E%3C/svg%3E") 120px 80px/520px 520px;opacity:.4;inset:-220px;will-change:transform;animation:hvc 18s ease-in-out infinite alternate}
 .hv-floor::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.05) 42%,transparent 48%),linear-gradient(80deg,transparent 52%,rgba(255,255,255,.04) 58%,transparent 64%)}
 .hv-floor i{position:relative}
 .hv-floor i::before{content:"";position:absolute;right:-5px;top:0;bottom:0;width:10px;z-index:1;border-radius:5px;background:repeating-linear-gradient(180deg,#e3b341 0 16px,#1a1a1a 16px 18px,#f4f1ea 18px 34px,#1a1a1a 34px 36px);box-shadow:0 0 10px rgba(227,179,65,.35)}
 .hv-floor i:first-child{box-shadow:inset 10px 0 0 -0px transparent}
 .hv-floor i::after{content:"";position:absolute;left:50%;top:5%;bottom:3%;width:8px;margin-left:-4px;background:rgba(0,12,18,.6);border-radius:4px}
-@keyframes hvc{to{background-position:200px 160px}}
+@keyframes hvc{from{transform:translate3d(0,0,0)}to{transform:translate3d(200px,160px,0)}}
+.hv-floor{overflow:hidden}.hv.off .hv-floor::before{animation-play-state:paused}
+@media(hover:none),(pointer:coarse){.hv-band{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,20,.9)}}
 .hv-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 34% at 50% 26%,rgba(212,169,60,.18),transparent 70%),radial-gradient(46% 38% at 50% 44%,rgba(0,0,0,.72),transparent 80%),radial-gradient(70% 60% at 50% 40%,rgba(0,0,0,.45),transparent 75%),linear-gradient(180deg,#000 22%,rgba(0,0,0,.2) 46%,rgba(0,0,0,.15) 80%,#000 100%)}
 .hv-in{display:flex;flex-direction:column;align-items:center}
 .hv-crest{width:clamp(120px,15vw,176px);margin:0 0 22px;filter:drop-shadow(0 14px 36px rgba(212,169,60,.35))}
@@ -583,6 +585,7 @@ function home(){
   <section class="w sec rv"><div class="two"><div class="panel"><h2>En çok gelişenler</h2>${hxImprovers(6)}</div><div class="panel"><h2>En son yüzenler</h2>${hxRecent(6)}</div></div></section>${D.updated?`<p class="w stamp">Güncellendi ${esc(fmtD(D.updated))}</p>`:''}`;
   $('#hxt').onclick=()=>$('#takimlar').scrollIntoView({behavior:'smooth',block:'start'});
   $('#hxq').onclick=()=>{scrollTo({top:0,behavior:'smooth'});$('#q').focus()};
+  const hv=document.querySelector('.hv');if(hv&&'IntersectionObserver' in window){const ho=new IntersectionObserver(es=>es.forEach(e=>{hv.classList.toggle('off',!e.isIntersecting);if(!hv.isConnected)ho.disconnect()}));ho.observe(hv)}
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!still){document.querySelectorAll('.hx-band b[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1&&b.isConnected)requestAnimationFrame(f)};b.textContent='0';requestAnimationFrame(f)})}
   if(!still&&'IntersectionObserver' in window){document.body.classList.add('anim');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
