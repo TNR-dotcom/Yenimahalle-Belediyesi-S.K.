@@ -15,7 +15,7 @@
 <title>Yenimahalle Gelişim Takibi</title>
 <meta name="description" content="Yenimahalle Belediyesi SK yüzme takımlarının sporcu gelişim takibi: yarış dereceleri, en iyi dereceler ve gelişim grafikleri.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="build" content="20261214230720">
+<meta name="build" content="20261214235528">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://tnr-dotcom.github.io/Yenimahalle-Belediyesi-S.K./">
 <meta property="og:type" content="website">
@@ -66,7 +66,7 @@ h1:focus{outline:0}
 .drop a{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:9px;text-decoration:none;font-size:15px}
 .drop a:hover,.drop a:focus,.drop a.hi{background:var(--s3);outline:0}
 .drop small{color:var(--mut);font-size:13px}
-@media(max-width:760px){.nav .w{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;row-gap:8px}.links{order:3;flex:1 1 100%;margin:0 -6px}.srch{flex:1 1 140px}.brand span{display:none}}
+@media(max-width:760px){.nav .w{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;row-gap:8px}.lw{order:3;flex:1 1 100%;margin:0 -6px}.srch{flex:1 1 140px}.brand span{display:none}}
 .hero{padding:clamp(40px,7vw,88px) 0 clamp(28px,4vw,44px);position:relative}
 .hero.team{background:radial-gradient(70% 90% at 85% 0%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%)}
 .crest{width:min(260px,62vw);display:block;margin-bottom:22px}
@@ -469,6 +469,18 @@ select.fin{appearance:none;-webkit-appearance:none;background-image:linear-gradi
 .md.m1{background:radial-gradient(circle at 35% 30%,#ffe28a,#d4a93c 55%,#9c7417)}
 .md.m2{background:radial-gradient(circle at 35% 30%,#ffffff,#c7c7cc 55%,#8e8e93)}
 .md.m3{background:radial-gradient(circle at 35% 30%,#f0a868,#b87333 55%,#7a4a1e)}
+/* Nav overflow hint (15 Dec): edge fade + chevron where more items exist; tap scrolls */
+.lw{position:relative;display:flex;flex:1;min-width:0}.lw .links{flex:1;min-width:0}
+.links{-webkit-mask-image:none;mask-image:none}
+.lw.mr .links{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent calc(100% - 18px));mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent calc(100% - 18px))}
+.lw.ml .links{-webkit-mask-image:linear-gradient(90deg,transparent 18px,#000 64px);mask-image:linear-gradient(90deg,transparent 18px,#000 64px)}
+.lw.ml.mr .links{-webkit-mask-image:linear-gradient(90deg,transparent 18px,#000 64px,#000 calc(100% - 64px),transparent calc(100% - 18px));mask-image:linear-gradient(90deg,transparent 18px,#000 64px,#000 calc(100% - 64px),transparent calc(100% - 18px))}
+.lnav{position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;border:0;border-radius:50%;display:none;place-items:center;padding:0 0 2px;font:600 20px/1 inherit;color:var(--gold);background:linear-gradient(180deg,#34343a,#202024);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 #0a0a0b,0 4px 10px rgba(0,0,0,.8);cursor:pointer;z-index:2}
+.lnav.l{left:0}.lnav.r{right:0}
+@media(max-width:760px){.lw{order:3;flex:1 1 100%;margin:0 -6px}.lnav.l{left:4px}.lnav.r{right:4px}}
+.lw.mr .lnav.r,.lw.ml .lnav.l{display:grid}
+@media(prefers-reduced-motion:no-preference){.lw.mr:not(.ml) .lnav.r{animation:lnp 1.6s ease-in-out 2}}
+@keyframes lnp{50%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -476,7 +488,7 @@ select.fin{appearance:none;-webkit-appearance:none;background-image:linear-gradi
 <a class="skip" href="#main" id="skip">İçeriğe geç</a>
 <nav class="nav" aria-label="Ana menü"><div class="w">
   <a class="brand" href="#"><img id="navlogo" alt="Yenimahalle Belediyesi SK"><span>Yenimahalle Yüzme</span></a>
-  <div class="links" id="links"></div>
+  <div class="lw" id="lw"><div class="links" id="links"></div><button class="lnav l" type="button" tabindex="-1" aria-hidden="true">‹</button><button class="lnav r" type="button" tabindex="-1" aria-hidden="true">›</button></div>
   <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Sporcu ara" aria-label="Sporcu ara" autocomplete="off" enterkeyhint="go"><div class="drop" id="drop" aria-live="polite"></div></div>
   <span id="inst"></span>
 </div></nav>
@@ -533,7 +545,8 @@ function lastMeet(a){
 const teamOf=a=>TM[a.team]||TEAMS[0];
 const acc=a=>`style="--ac:${teamOf(a).col}"`;
 
-function centerLink(){const c=$('#links'),a=c&&c.querySelector('[aria-current]');if(c)c.classList.toggle('fade',c.scrollWidth>c.clientWidth+2&&c.scrollLeft+c.clientWidth<c.scrollWidth-4);if(a&&c.scrollWidth>c.clientWidth)c.scrollLeft=a.offsetLeft-(c.clientWidth-a.offsetWidth)/2}
+function navEdges(){const c=$('#links'),w=$('#lw');if(!c||!w)return;const ov=c.scrollWidth>c.clientWidth+2;w.classList.toggle('mr',ov&&c.scrollLeft+c.clientWidth<c.scrollWidth-4);w.classList.toggle('ml',ov&&c.scrollLeft>4)}
+function centerLink(){const c=$('#links'),a=c&&c.querySelector('[aria-current]');if(c)c.classList.remove('fade');if(a&&c.scrollWidth>c.clientWidth)c.scrollLeft=a.offsetLeft-(c.clientWidth-a.offsetWidth)/2;navEdges()}
 function links(cur){setTimeout(centerLink,0);const tb=document.querySelector('.tabbar'),tc=cur===''?'':['sporcular','barajlar','en-iyiler'].includes(cur)?cur:null;if(tb)tb.outerHTML=tabbar(tc);else document.body.insertAdjacentHTML('beforeend',tabbar(tc));$('#links').innerHTML=`<a href="#" ${!cur?'aria-current="page"':''}>Genel bakış</a>`+TEAMS.map(t=>`<a href="#t-${esc(t.id)}" style="--ac:${t.col}" ${cur===t.id?'aria-current="page"':''}>${esc(t.short)}</a>`).join('')+'<span class="sep x"></span>'+[['sporcular','Sporcular'],['barajlar','Barajlar'],['en-iyiler','En iyiler']].map(([h,l])=>`<a class="x" href="#${h}" ${cur===h?'aria-current="page"':''}>${l}</a>`).join('')}
 
 function improvers(list,n){const imp=[];list.forEach(a=>a.ss.forEach(s=>{if(s.sw.length>1&&s.gain>0.004)imp.push({a,s})}));imp.sort((p,q)=>q.s.gainPct-p.s.gainPct);
@@ -815,6 +828,8 @@ $('#main').addEventListener('click',e=>{
 });
 addEventListener('hashchange',onHash);
 addEventListener('resize',()=>centerLink(),{passive:true});
+$('#links').addEventListener('scroll',navEdges,{passive:true});
+document.querySelectorAll('.lnav').forEach(b=>b.addEventListener('click',()=>{const c=$('#links');c.scrollBy({left:(b.classList.contains('r')?1:-1)*c.clientWidth*.7,behavior:'smooth'})}));
 const q=$('#q'),drop=$('#drop');
 const setDrop=on=>drop.classList.toggle('on',on);
 q.addEventListener('input',()=>{const v=norm(q.value);if(!v){setDrop(false);return}
