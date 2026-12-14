@@ -15,7 +15,7 @@
 <title>Yenimahalle Gelişim Takibi</title>
 <meta name="description" content="Yenimahalle Belediyesi SK yüzme takımlarının sporcu gelişim takibi: yarış dereceleri, en iyi dereceler ve gelişim grafikleri.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="build" content="20261214224922">
+<meta name="build" content="20261214230635">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://tnr-dotcom.github.io/Yenimahalle-Belediyesi-S.K./">
 <meta property="og:type" content="website">
@@ -469,6 +469,7 @@ select.fin{appearance:none;-webkit-appearance:none;background-image:linear-gradi
 .md.m1{background:radial-gradient(circle at 35% 30%,#ffe28a,#d4a93c 55%,#9c7417)}
 .md.m2{background:radial-gradient(circle at 35% 30%,#ffffff,#c7c7cc 55%,#8e8e93)}
 .md.m3{background:radial-gradient(circle at 35% 30%,#f0a868,#b87333 55%,#7a4a1e)}
+.zt td{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -723,17 +724,16 @@ function zoneBase(a){
     const lk=ZLOCK.find(z=>k.startsWith(z.n)&&z.ev===st&&Math.abs(z.l-r.L)<0.005);if(lk){r.S=lk.s;r.lock=true}
     out.push(r)}
   return out}
-const zf=x=>fmt(Math.round(x));
+const zf=x=>{const r=Math.round(x),m=Math.floor(r/60),q=r-m*60;return m?m+':'+String(q).padStart(2,'0'):String(q)};
 const zrng=(T,a,b,k)=>a===b?zf((T+a)/k):zf((T+a)/k)+'–'+zf((T+b)/k);
 function zTable(r,c){const B=c==='L'?r.L:r.S,T=B/2;
-  return `<table class="zt"><thead><tr><th>Alan</th><th>/100 m</th><th>/50 m</th></tr></thead><tbody>${ZONES.map(z=>`<tr><td>${z[0]}<small>${z[1]}</small></td><td>${zrng(T,z[2],z[3],1)}</td><td>${zrng(T,z[2],z[3],2)}</td></tr>`).join('')}<tr class="z5"><td>Alan 5<small>Sprint</small></td><td colspan="2">Maksimum</td></tr></tbody></table>`}
-function zBlock(r,c){const w=r.w,src=`${fmt(w.s)}${w.c==='SCM'?' (25 m)':''} · ${fmtD(w.d)}`;
-  return `<div class="zs">${EVTR[r.st]} <small>${r.st} · ${c==='L'?'50 m':'25 m'} havuz</small></div><p class="zq">${r.est?`Tahmini 200: ${fmt(r.L)} (en iyi 100 ${src} × ${String(r.r).replace('.',',')})${r.old?` · gerçek en iyi 200: ${fmt(r.old.s)}, ${fmtD(r.old.d)}`:''}`:`En iyi 200: ${src}`}${c==='S'?` · 25 m karşılığı ${fmt(r.S)}`:''}</p>${zTable(r,c)}`}
+  return `<table class="zt"><thead><tr><th>Alan</th><th>/100 m</th><th>/50 m</th></tr></thead><tbody>${ZONES.map(z=>`<tr><td>${z[0]}</td><td>${zrng(T,z[2],z[3],1)}</td><td>${zrng(T,z[2],z[3],2)}</td></tr>`).join('')}<tr class="z5"><td>Alan 5</td><td colspan="2">Maksimum</td></tr></tbody></table>`}
+function zBlock(r,c){return `<div class="zs">${EVTR[r.st]} <small>${r.st} · ${c==='L'?'50 m':'25 m'} havuz</small></div>${zTable(r,c)}`}
 function zoneOpen(a){const Z=zoneBase(a);if(!Z.length)return;let d=$('#zd');
   if(!d){d=document.createElement('dialog');d.id='zd';d.setAttribute('aria-labelledby','zdh');document.body.appendChild(d);
     d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.zx'))d.close()})}
   const lc=ZLOCK.some(z=>a.key.startsWith(z.n));
-  d.innerHTML=`<div class="zh"><h2 id="zdh">Alan tempoları</h2><button class="zx" type="button" aria-label="Kapat">×</button></div><div class="zc"><p class="zq" style="margin-top:10px">${esc(a.name)} · en iyi derecelerden, tam saniyeye yuvarlanmış. Yeni en iyi derecede kendiliğinden güncellenir.</p>${Z.map(r=>zBlock(r,'S')).join('')}${lc?`<div class="zl">50 m havuz tempoları</div>${Z.map(r=>zBlock(r,'L')).join('')}`:''}</div>`;
+  d.innerHTML=`<div class="zh"><h2 id="zdh">Alan tempoları</h2><button class="zx" type="button" aria-label="Kapat">×</button></div><div class="zc">${Z.map(r=>zBlock(r,'S')).join('')}${lc?`<div class="zl">50 m havuz tempoları</div>${Z.map(r=>zBlock(r,'L')).join('')}`:''}</div>`;
   if(d.showModal)d.showModal();else d.setAttribute('open','')}
 function athletePage(a,evk){
   const t=teamOf(a);links(t.id);cur=a;
