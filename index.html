@@ -15,7 +15,7 @@
 <title>Yenimahalle Gelişim Takibi</title>
 <meta name="description" content="Yenimahalle Belediyesi SK yüzme takımlarının sporcu gelişim takibi: yarış dereceleri, en iyi dereceler ve gelişim grafikleri.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="build" content="20261214220158">
+<meta name="build" content="20261214220530">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://tnr-dotcom.github.io/Yenimahalle-Belediyesi-S.K./">
 <meta property="og:type" content="website">
@@ -631,28 +631,28 @@ function barOf(a,m){const tab=(BAR.t[m.id]||{})[a.by+'|'+a.g];if(!tab)return nul
   const evs=[...new Set(Object.keys(tab).map(k=>k.split('|')[0]))].sort((x,y)=>ORDER.indexOf(x)-ORDER.indexOf(y));const rows=[];
   for(const ev of evs){let st=0,use=null,near=null;
     for(const c of ['LCM','SCM']){const b=tab[ev+'|'+c];if(!b)continue;const ws=a.swims.filter(w=>w.ev===ev&&w.c===c&&w.d>=m.f&&w.d<=m.to);if(!ws.length)continue;
-      const w=ws.reduce((p,q)=>q.s<p.s?q:p),k=b[0],h=b[1],lv=h!=null&&w.s<=h+1e-6?2:w.s<=k+1e-6?1:0,x={c,w,k,h,lv};
+      const w=ws.reduce((p,q)=>q.s<p.s?q:p),k=b[0],h=null,lv=h!=null&&w.s<=h+1e-6?2:w.s<=k+1e-6?1:0,x={c,w,k,h,lv};
       if(lv>st||(lv&&lv===st&&!use)){st=lv;use=x}
       const tgt=lv===0?k:lv===1&&h!=null?h:null;if(tgt!=null){const g=(w.s-tgt)/tgt;if(!near||g<near.g)near={...x,tgt,g,to:lv?2:1}}}
     if(use||near)rows.push({ev,st,use,near})}
   return rows}
 function meetStat(m){const L=[];D.athletes.forEach(a=>{const r=barOf(a,m);if(r!==null)L.push({a,r})});
   const ok=L.filter(x=>x.r.some(r=>r.st)),ev=L.reduce((s,x)=>s+x.r.filter(r=>r.st).length,0),hr=L.reduce((s,x)=>s+x.r.filter(r=>r.st===2).length,0);return {L,ok,ev,hr}}
-const passChip=r=>`<span class="bj-c${r.st===2?' h':''}" title="${LV[r.st]} barajı ${fmt(r.st===2?r.use.h:r.use.k)}"><b>${esc(r.ev)}${r.use.c==='SCM'?'<em>25</em>':''}</b>${fmt(r.use.w.s)}${r.st===2?'<i aria-label="harcırah">★</i>':''}</span>`;
-const nearTxt=r=>`${esc(r.ev)}${r.near.c==='SCM'?' (25 m)':''} ${fmt(r.near.w.s)} · ${r.near.to===2?'harcırah':'baraj'} ${fmt(r.near.tgt)}`;
+const passChip=r=>`<span class="bj-c${r.st===2?' h':''}" title="${LV[r.st]} barajı ${fmt(r.st===2?r.use.h:r.use.k)}"><b>${esc(r.ev)}${r.use.c==='SCM'?'<em>25</em>':''}</b>${fmt(r.use.w.s)}</span>`;
+const nearTxt=r=>`${esc(r.ev)}${r.near.c==='SCM'?' (25 m)':''} ${fmt(r.near.w.s)} · baraj ${fmt(r.near.tgt)}`;
 const MON=['OCA','ŞUB','MAR','NİS','MAY','HAZ','TEM','AĞU','EYL','EKİ','KAS','ARA'];
 const dBlock=m=>{const same=m.d0.slice(5,7)===m.d1.slice(5,7);return `<div class="bj-dt"><b>${+m.d0.slice(8)}–${+m.d1.slice(8)}</b><span>${same?'':MON[+m.d0.slice(5,7)-1]+'–'}${MON[+m.d1.slice(5,7)-1]} ${m.d1.slice(0,4)}</span></div>`};
 const poolTxt=m=>m.pool==='SCM'?'25 m havuz':'50 m havuz';
 function barHome(){const ms=liveMeets().slice(0,3);if(!ms.length)return'';
   return `<section class="w sec rv" aria-labelledby="hxb"><div class="hx-head"><h2 id="hxb">Yaklaşan yarışmalar</h2></div><div class="bj-tiles">${ms.map(m=>{const st=meetStat(m);
-    return `<a class="bj-tile" href="#barajlar~${esc(m.id)}">${dBlock(m)}<div class="bj-tt"><h3>${esc(m.short)}</h3><p class="bj-ts"><b>${st.ok.length}</b> sporcu barajda${st.hr?` · <span class="bj-hc">★&nbsp;${st.hr}</span>`:''}</p></div></a>`}).join('')}</div></section>`}
+    return `<a class="bj-tile" href="#barajlar~${esc(m.id)}">${dBlock(m)}<div class="bj-tt"><h3>${esc(m.short)}</h3><p class="bj-ts"><b>${st.ok.length}</b> sporcu barajda</p></div></a>`}).join('')}</div></section>`}
 function barList(){links('barajlar');const ms=liveMeets();
   $('#main').innerHTML=pageHead('TYF 2026-2027','Barajlar','')+`<section class="w">${ms.length?`<div class="bj-grid">${ms.map(m=>{return `<a class="bj-tile bj-big" href="#barajlar~${esc(m.id)}">${dBlock(m)}<div class="bj-tt"><h3>${esc(m.short)}</h3><p>${esc(m.name)}</p><p>${esc([m.place,poolTxt(m)].filter(Boolean).join(' · '))}</p></div><span class="hx-go" aria-hidden="true">›</span></a>`}).join('')}</div>`:'<p class="empty">Yaklaşan yarışma yok.</p>'}</section>`}
 function barTable(m,F){const T=BAR.t[m.id]||{},cols=m.cols.map(c=>({l:c[0],y:c[1],k:String(c[2]||c[1])})).filter(c=>T[c.k+'|'+F.g]);
   const evs=ORDER.filter(e=>cols.some(c=>(T[c.k+'|'+F.g]||{})[e+'|'+F.c]));
   if(!evs.length)return '<p class="empty">Bu havuz için baraj yok.</p>';
-  const hasH=evs.some(e=>cols.some(c=>((T[c.k+'|'+F.g]||{})[e+'|'+F.c]||[])[1]!=null));
-  return `<div class="scroll"><table class="bj-tb"><thead><tr><th>Branş</th>${cols.map(c=>`<th class="n">${esc(c.l)}<small>${esc(c.y.replace(/^20(\d\d)–20(\d\d)$/,'$1–$2'))}</small></th>`).join('')}</tr></thead><tbody>${evs.map(e=>`<tr><td><span class="lg">${esc(evLong(e))}</span><span class="sh">${esc(e)}</span></td>${cols.map(c=>{const v=(T[c.k+'|'+F.g]||{})[e+'|'+F.c];return `<td class="n">${v?`<b>${fmt(v[0])}</b>${v[1]!=null?`<small class="bj-hc">★&#8201;${fmt(v[1])}</small>`:''}`:'<span class="mutd">—</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>${hasH?'<p class="bj-leg"><span class="bj-hc">★</span> harcırah barajı</p>':''}`}
+
+  return `<div class="scroll"><table class="bj-tb"><thead><tr><th>Branş</th>${cols.map(c=>`<th class="n">${esc(c.l)}<small>${esc(c.y.replace(/^20(\d\d)–20(\d\d)$/,'$1–$2'))}</small></th>`).join('')}</tr></thead><tbody>${evs.map(e=>`<tr><td><span class="lg">${esc(evLong(e))}</span><span class="sh">${esc(e)}</span></td>${cols.map(c=>{const v=(T[c.k+'|'+F.g]||{})[e+'|'+F.c];return `<td class="n">${v?`<b>${fmt(v[0])}</b>`:'<span class="mutd">—</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
 function barPage(id){const ms=liveMeets(),m=ms.find(x=>x.id===id);if(!m){barList();return}
   links('barajlar');const u=safeUrl(m.url),F={g:'F',c:'LCM'};
   $('#main').innerHTML=`<section class="hero pg"><div class="w"><a class="back" href="#barajlar">‹ Barajlar</a><h1 class="bj-h1">${esc(m.short)}</h1><p class="lead">${esc(m.name)}${u?` <a class="src bj-src" href="${esc(u)}" target="_blank" rel="noopener">Talimat ↗</a>`:''}</p></div></section>
@@ -664,8 +664,8 @@ function barAthlete(a){const L=[];for(const m of liveMeets()){const r=barOf(a,m)
   return `<section class="w sec"><div class="panel"><h2>Barajlar</h2>
     <a class="bj-am" href="#barajlar~${esc(f.m.id)}"><b>${esc(f.m.short)}</b><small>${fmtR(f.m.d0,f.m.d1)}</small></a>
     ${f.ok.length?`<div class="bj-cs">${f.ok.map(passChip).join('')}</div>`:''}
-    ${f.nr.length?`<ul class="bj-near">${f.nr.map(x=>`<li><span>${x.near.to===2?'★ ':''}${esc(x.ev)}${x.near.c==='SCM'?' (25 m)':''}</span><span>${fmt(x.near.w.s)} → ${fmt(x.near.tgt)}</span><b>+${(x.near.w.s-x.near.tgt).toFixed(2)}</b></li>`).join('')}</ul>`:''}
-    ${rest.length?`<ul class="bj-rest">${rest.map(x=>`<li><a href="#barajlar~${esc(x.m.id)}"><span><b>${esc(x.m.short)}</b><small>${fmtR(x.m.d0,x.m.d1)}</small></span><span class="bj-rv">${x.ok.length?`${x.ok.length} branş${x.ok.some(r=>r.st===2)?' · <span class="bj-hc">★</span>':''}`:'<span class="mutd">yakın</span>'}</span></a></li>`).join('')}</ul>`:''}</div></section>`}
+    ${f.nr.length?`<ul class="bj-near">${f.nr.map(x=>`<li><span>${esc(x.ev)}${x.near.c==='SCM'?' (25 m)':''}</span><span>${fmt(x.near.w.s)} → ${fmt(x.near.tgt)}</span><b>+${(x.near.w.s-x.near.tgt).toFixed(2)}</b></li>`).join('')}</ul>`:''}
+    ${rest.length?`<ul class="bj-rest">${rest.map(x=>`<li><a href="#barajlar~${esc(x.m.id)}"><span><b>${esc(x.m.short)}</b><small>${fmtR(x.m.d0,x.m.d1)}</small></span><span class="bj-rv">${x.ok.length?`${x.ok.length} branş`:'<span class="mutd">yakın</span>'}</span></a></li>`).join('')}</ul>`:''}</div></section>`}
 const tabbar=cur=>`<nav class="tabbar" aria-label="Alt menü">${[['','home','Genel'],['sporcular','people','Sporcular'],['barajlar','watch','Barajlar'],['en-iyiler','trophy','En iyiler']].map(([h,i,l])=>`<a href="#${h}"${cur===h?' aria-current="page"':''}>${ico(i)}<span>${l}</span></a>`).join('')}</nav>`;
 function teamPage(t){
   links(t.id);const L=D.athletes.filter(a=>a.team===t.id),st=statOf(L);
