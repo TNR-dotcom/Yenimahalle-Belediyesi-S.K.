@@ -15,7 +15,7 @@
 <title>Yenimahalle Gelişim Takibi</title>
 <meta name="description" content="Yenimahalle Belediyesi SK yüzme takımlarının sporcu gelişim takibi: yarış dereceleri, en iyi dereceler ve gelişim grafikleri.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="build" content="20261214230635">
+<meta name="build" content="20261214230720">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://tnr-dotcom.github.io/Yenimahalle-Belediyesi-S.K./">
 <meta property="og:type" content="website">
@@ -469,7 +469,6 @@ select.fin{appearance:none;-webkit-appearance:none;background-image:linear-gradi
 .md.m1{background:radial-gradient(circle at 35% 30%,#ffe28a,#d4a93c 55%,#9c7417)}
 .md.m2{background:radial-gradient(circle at 35% 30%,#ffffff,#c7c7cc 55%,#8e8e93)}
 .md.m3{background:radial-gradient(circle at 35% 30%,#f0a868,#b87333 55%,#7a4a1e)}
-.zt td{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -724,7 +723,7 @@ function zoneBase(a){
     const lk=ZLOCK.find(z=>k.startsWith(z.n)&&z.ev===st&&Math.abs(z.l-r.L)<0.005);if(lk){r.S=lk.s;r.lock=true}
     out.push(r)}
   return out}
-const zf=x=>{const r=Math.round(x),m=Math.floor(r/60),q=r-m*60;return m?m+':'+String(q).padStart(2,'0'):String(q)};
+const zf=x=>fmt(Math.round(x));
 const zrng=(T,a,b,k)=>a===b?zf((T+a)/k):zf((T+a)/k)+'–'+zf((T+b)/k);
 function zTable(r,c){const B=c==='L'?r.L:r.S,T=B/2;
   return `<table class="zt"><thead><tr><th>Alan</th><th>/100 m</th><th>/50 m</th></tr></thead><tbody>${ZONES.map(z=>`<tr><td>${z[0]}</td><td>${zrng(T,z[2],z[3],1)}</td><td>${zrng(T,z[2],z[3],2)}</td></tr>`).join('')}<tr class="z5"><td>Alan 5</td><td colspan="2">Maksimum</td></tr></tbody></table>`}
